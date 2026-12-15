@@ -1,0 +1,1264 @@
+{
+  "stratified_symbol_analysis": {
+    "vigoemotions": {
+      "n_test": 2067,
+      "n_sym_present": 716,
+      "n_sym_absent": 1351,
+      "pct_sym_present": 34.639574262215774,
+      "models": {
+        "baseline_hard": {
+          "full_mf1": 0.6255929231878848,
+          "full_map": 0.6708340040476396,
+          "sym_present": {
+            "n": 716,
+            "macro_f1": 0.6111271973391376,
+            "macro_ap": 0.6572112508065808
+          },
+          "sym_absent": {
+            "n": 1351,
+            "macro_f1": 0.6157217005561707,
+            "macro_ap": 0.6621058651467499
+          }
+        },
+        "caliemo": {
+          "full_mf1": 0.6464919449065114,
+          "full_map": 0.7023011211740531,
+          "sym_present": {
+            "n": 716,
+            "macro_f1": 0.619335231186889,
+            "macro_ap": 0.6873849332044646
+          },
+          "sym_absent": {
+            "n": 1351,
+            "macro_f1": 0.6427377919978243,
+            "macro_ap": 0.6966358660204908
+          }
+        },
+        "caliemo_pragmo2d": {
+          "full_mf1": 0.6466988547601138,
+          "full_map": 0.7056257278595914,
+          "sym_present": {
+            "n": 716,
+            "macro_f1": 0.616005558406587,
+            "macro_ap": 0.6872961191006397
+          },
+          "sym_absent": {
+            "n": 1351,
+            "macro_f1": 0.641368445983662,
+            "macro_ap": 0.6997192113927094
+          }
+        }
+      }
+    },
+    "uit_vsmec": {
+      "n_test": 693,
+      "n_sym_present": 248,
+      "n_sym_absent": 445,
+      "pct_sym_present": 35.78643578643579,
+      "models": {
+        "baseline_hard": {
+          "full_mf1": 0.6679256178538994,
+          "full_map": 0.7311893483079576,
+          "sym_present": {
+            "n": 248,
+            "macro_f1": 0.6808886706443097,
+            "macro_ap": 0.7607078050334269
+          },
+          "sym_absent": {
+            "n": 445,
+            "macro_f1": 0.6505386796568653,
+            "macro_ap": 0.712755313142402
+          }
+        },
+        "caliemo": {
+          "full_mf1": 0.6908824262409353,
+          "full_map": 0.7600011131869943,
+          "sym_present": {
+            "n": 248,
+            "macro_f1": 0.717573009477683,
+            "macro_ap": 0.7690467251635615
+          },
+          "sym_absent": {
+            "n": 445,
+            "macro_f1": 0.6678228032739202,
+            "macro_ap": 0.744860457166203
+          }
+        },
+        "caliemo_pragmo2d": {
+          "full_mf1": 0.6969891356928815,
+          "full_map": 0.7632509858703859,
+          "sym_present": {
+            "n": 248,
+            "macro_f1": 0.7140501892773118,
+            "macro_ap": 0.765643193572788
+          },
+          "sym_absent": {
+            "n": 445,
+            "macro_f1": 0.6781359485119961,
+            "macro_ap": 0.748684421083674
+          }
+        }
+      }
+    },
+    "semeval2018": {
+      "n_test": 3259,
+      "n_sym_present": 910,
+      "n_sym_absent": 2349,
+      "pct_sym_present": 27.922675667382634,
+      "models": {
+        "baseline_hard": {
+          "full_mf1": 0.6032736223697255,
+          "full_map": 0.6377494178799088,
+          "sym_present": {
+            "n": 910,
+            "macro_f1": 0.5980496769845941,
+            "macro_ap": 0.6242384471505106
+          },
+          "sym_absent": {
+            "n": 2349,
+            "macro_f1": 0.5999647499823209,
+            "macro_ap": 0.6417702702966243
+          }
+        },
+        "caliemo": {
+          "full_mf1": 0.6127876244268314,
+          "full_map": 0.6467804427430105,
+          "sym_present": {
+            "n": 910,
+            "macro_f1": 0.6005763501066086,
+            "macro_ap": 0.6367665350615933
+          },
+          "sym_absent": {
+            "n": 2349,
+            "macro_f1": 0.6122118229149819,
+            "macro_ap": 0.6485063100895497
+          }
+        },
+        "caliemo_pragmo2d": {
+          "full_mf1": 0.6066085512132374,
+          "full_map": 0.6480377283037936,
+          "sym_present": {
+            "n": 910,
+            "macro_f1": 0.5915738426293644,
+            "macro_ap": 0.637019974764669
+          },
+          "sym_absent": {
+            "n": 2349,
+            "macro_f1": 0.6087954441500844,
+            "macro_ap": 0.6507097193045828
+          }
+        }
+      }
+    },
+    "goemotions": {
+      "n_test": 5427,
+      "n_sym_present": 235,
+      "n_sym_absent": 5192,
+      "pct_sym_present": 4.330200847613782,
+      "models": {
+        "baseline_hard": {
+          "full_mf1": 0.5170600862718812,
+          "full_map": 0.538846989316954,
+          "sym_present": {
+            "n": 235,
+            "macro_f1": 0.4787754274966143,
+            "macro_ap": 0.5443432956420196
+          },
+          "sym_absent": {
+            "n": 5192,
+            "macro_f1": 0.517366263994466,
+            "macro_ap": 0.5376941382167135
+          }
+        },
+        "caliemo": {
+          "full_mf1": 0.5306722244738131,
+          "full_map": 0.5375390673136613,
+          "sym_present": {
+            "n": 235,
+            "macro_f1": 0.49104997053304,
+            "macro_ap": 0.5497688156003808
+          },
+          "sym_absent": {
+            "n": 5192,
+            "macro_f1": 0.5304761346666833,
+            "macro_ap": 0.5366165068335206
+          }
+        },
+        "caliemo_pragmo2d": {
+          "full_mf1": 0.5384496932318634,
+          "full_map": 0.541416418338892,
+          "sym_present": {
+            "n": 235,
+            "macro_f1": 0.4946385866290683,
+            "macro_ap": 0.5538266289145797
+          },
+          "sym_absent": {
+            "n": 5192,
+            "macro_f1": 0.5376808004061354,
+            "macro_ap": 0.5410661104865033
+          }
+        },
+        "caliemo_pa": {
+          "full_mf1": 0.5270992077360398,
+          "full_map": 0.5294941118976577,
+          "sym_present": {
+            "n": 235,
+            "macro_f1": 0.47650609623988516,
+            "macro_ap": 0.5548076727529491
+          },
+          "sym_absent": {
+            "n": 5192,
+            "macro_f1": 0.5265975088697699,
+            "macro_ap": 0.527976746118777
+          }
+        },
+        "caliemo_pa_pragmo2d": {
+          "full_mf1": 0.5274534706296914,
+          "full_map": 0.5362318645393153,
+          "sym_present": {
+            "n": 235,
+            "macro_f1": 0.4869075523607071,
+            "macro_ap": 0.5474353334964418
+          },
+          "sym_absent": {
+            "n": 5192,
+            "macro_f1": 0.5269544159375964,
+            "macro_ap": 0.5353227113549661
+          }
+        }
+      }
+    }
+  },
+  "goemotions_raw_mf1_at_05": {
+    "goemo_baseline_hard": 0.4020379889316176,
+    "goemo_ched_uncal_hetero": 0.4299114214248559,
+    "goemo_ched_cal_hetero": 0.4263558609236763,
+    "goemo_ched_cal_hetero_pragmo2d": 0.43329978255529705,
+    "goemo_ched_pa_opt": 0.47497244433268004,
+    "goemo_ched_pa_opt_pragmo2d": 0.4608956629845785,
+    "teacher_encoder": 0.42213210991402006,
+    "teacher_llm": 0.4690666391026689,
+    "teacher_cal_hetero": 0.4552091517694094,
+    "teacher_pa_opt": 0.37770933828621267
+  },
+  "case_studies": {
+    "vigo_emoji_wins": [
+      {
+        "idx": 142,
+        "raw_text": "ai chưa xem thì nên xem 1 lần đi . đảm bảo không phí 3h đồng hồ của các bạn 😃",
+        "symbols": [
+          "😃"
+        ],
+        "gt": [
+          "amusement",
+          "excitement",
+          "joy"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "excitement"
+        ],
+        "caliemo_pred": [
+          "amusement",
+          "excitement"
+        ],
+        "pragmo2d_pred": [
+          "amusement",
+          "excitement",
+          "joy"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 1.0,
+            "caliemo": 0.983,
+            "pragmo2d": 0.985
+          },
+          "excitement": {
+            "base": 0.835,
+            "caliemo": 0.879,
+            "pragmo2d": 0.782
+          },
+          "joy": {
+            "base": 0.115,
+            "caliemo": 0.489,
+            "pragmo2d": 0.706
+          }
+        }
+      },
+      {
+        "idx": 458,
+        "raw_text": "không cướp ở đâu đi cướp ngân hàng của nhà nước 🤣🤣🤣🤣",
+        "symbols": [
+          "🤣",
+          "🤣",
+          "🤣",
+          "🤣"
+        ],
+        "gt": [
+          "amusement"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "disapproval"
+        ],
+        "caliemo_pred": [
+          "amusement",
+          "disapproval"
+        ],
+        "pragmo2d_pred": [
+          "amusement"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 1.0,
+            "caliemo": 0.987,
+            "pragmo2d": 0.991
+          }
+        }
+      },
+      {
+        "idx": 508,
+        "raw_text": "lại là bài nhạc huyền thoại trong xe hơi :3",
+        "symbols": [
+          ":3"
+        ],
+        "gt": [
+          "amusement",
+          "joy"
+        ],
+        "baseline_pred": [
+          "amusement"
+        ],
+        "caliemo_pred": [
+          "amusement"
+        ],
+        "pragmo2d_pred": [
+          "amusement",
+          "joy"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 1.0,
+            "caliemo": 0.988,
+            "pragmo2d": 0.983
+          },
+          "joy": {
+            "base": 0.039,
+            "caliemo": 0.642,
+            "pragmo2d": 0.81
+          }
+        }
+      },
+      {
+        "idx": 608,
+        "raw_text": "một mình tao ăn hết 1 nồi lẩu từ lúc tối 😭",
+        "symbols": [
+          "😭"
+        ],
+        "gt": [
+          "disappointment",
+          "sadness"
+        ],
+        "baseline_pred": [
+          "sadness"
+        ],
+        "caliemo_pred": [
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "disappointment",
+          "sadness"
+        ],
+        "gt_probs": {
+          "disappointment": {
+            "base": 0.119,
+            "caliemo": 0.524,
+            "pragmo2d": 0.661
+          },
+          "sadness": {
+            "base": 1.0,
+            "caliemo": 0.983,
+            "pragmo2d": 0.989
+          }
+        }
+      },
+      {
+        "idx": 850,
+        "raw_text": "Nguyễn Quyên đã nói đúng còn nói to 😂😂",
+        "symbols": [
+          "😂",
+          "😂"
+        ],
+        "gt": [
+          "amusement"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "approval"
+        ],
+        "caliemo_pred": [
+          "amusement",
+          "approval"
+        ],
+        "pragmo2d_pred": [
+          "amusement"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 1.0,
+            "caliemo": 0.987,
+            "pragmo2d": 0.987
+          }
+        }
+      },
+      {
+        "idx": 869,
+        "raw_text": "Thanh Thanh với mấy cái máy như thế này chỉ cần vướng tí xíu quần áo vào máy là nó lôi vào như chơi luôn bạn ơi =]]",
+        "symbols": [
+          "=]]"
+        ],
+        "gt": [
+          "amusement",
+          "annoyance"
+        ],
+        "baseline_pred": [
+          "amusement"
+        ],
+        "caliemo_pred": [
+          "amusement"
+        ],
+        "pragmo2d_pred": [
+          "amusement",
+          "annoyance"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 1.0,
+            "caliemo": 0.984,
+            "pragmo2d": 0.986
+          },
+          "annoyance": {
+            "base": 0.007,
+            "caliemo": 0.405,
+            "pragmo2d": 0.512
+          }
+        }
+      },
+      {
+        "idx": 1197,
+        "raw_text": "còn tui thì thích gác😅",
+        "symbols": [
+          "😅"
+        ],
+        "gt": [
+          "amusement"
+        ],
+        "baseline_pred": [],
+        "caliemo_pred": [
+          "amusement",
+          "joy"
+        ],
+        "pragmo2d_pred": [
+          "amusement"
+        ],
+        "gt_probs": {
+          "amusement": {
+            "base": 0.543,
+            "caliemo": 0.835,
+            "pragmo2d": 0.865
+          }
+        }
+      },
+      {
+        "idx": 1216,
+        "raw_text": "❤️rớt nước mắt",
+        "symbols": [
+          "❤️"
+        ],
+        "gt": [
+          "love",
+          "sadness",
+          "grief"
+        ],
+        "baseline_pred": [
+          "love"
+        ],
+        "caliemo_pred": [
+          "love"
+        ],
+        "pragmo2d_pred": [
+          "love",
+          "sadness",
+          "grief"
+        ],
+        "gt_probs": {
+          "love": {
+            "base": 0.948,
+            "caliemo": 0.967,
+            "pragmo2d": 0.973
+          },
+          "sadness": {
+            "base": 0.259,
+            "caliemo": 0.665,
+            "pragmo2d": 0.744
+          },
+          "grief": {
+            "base": 0.186,
+            "caliemo": 0.616,
+            "pragmo2d": 0.714
+          }
+        }
+      }
+    ],
+    "vigo_plain_wins": [
+      {
+        "idx": 43,
+        "raw_text": "Coi đúng season đó là nghỉ coi luôn..phim dài dai dở",
+        "gt": [
+          "disappointment",
+          "annoyance"
+        ],
+        "baseline_pred": [
+          "disappointment"
+        ],
+        "caliemo_pred": [
+          "disappointment",
+          "annoyance"
+        ],
+        "pragmo2d_pred": [
+          "disappointment",
+          "annoyance"
+        ]
+      },
+      {
+        "idx": 100,
+        "raw_text": "per huyền thoại , kkkk",
+        "gt": [
+          "amusement"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "joy",
+          "admiration"
+        ],
+        "caliemo_pred": [
+          "amusement"
+        ],
+        "pragmo2d_pred": [
+          "amusement"
+        ]
+      },
+      {
+        "idx": 138,
+        "raw_text": "làm như chỉ có chúng mày biết yêu nhau ý .",
+        "gt": [
+          "annoyance",
+          "disapproval"
+        ],
+        "baseline_pred": [
+          "disappointment",
+          "annoyance",
+          "disapproval"
+        ],
+        "caliemo_pred": [
+          "annoyance",
+          "disapproval"
+        ],
+        "pragmo2d_pred": [
+          "annoyance",
+          "disapproval"
+        ]
+      },
+      {
+        "idx": 145,
+        "raw_text": "Phuong Quynh Pham tiệt chủng hỷ kkk",
+        "gt": [
+          "amusement"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "disgust"
+        ],
+        "caliemo_pred": [
+          "amusement"
+        ],
+        "pragmo2d_pred": [
+          "amusement"
+        ]
+      },
+      {
+        "idx": 213,
+        "raw_text": "rồi có đi họp lớp không ?",
+        "gt": [
+          "curiosity"
+        ],
+        "baseline_pred": [
+          "curiosity",
+          "annoyance"
+        ],
+        "caliemo_pred": [
+          "curiosity"
+        ],
+        "pragmo2d_pred": [
+          "curiosity"
+        ]
+      },
+      {
+        "idx": 374,
+        "raw_text": "per lại lật nữa hả",
+        "gt": [
+          "surprise",
+          "annoyance"
+        ],
+        "baseline_pred": [
+          "surprise"
+        ],
+        "caliemo_pred": [
+          "surprise",
+          "annoyance"
+        ],
+        "pragmo2d_pred": [
+          "surprise",
+          "annoyance"
+        ]
+      },
+      {
+        "idx": 447,
+        "raw_text": "Lalaland.. giống em quá anh",
+        "gt": [
+          "realization",
+          "surprise"
+        ],
+        "baseline_pred": [
+          "approval",
+          "realization",
+          "surprise"
+        ],
+        "caliemo_pred": [
+          "realization",
+          "surprise"
+        ],
+        "pragmo2d_pred": [
+          "realization",
+          "surprise"
+        ]
+      },
+      {
+        "idx": 454,
+        "raw_text": "vừa xõa tóc thấy ngkh nhìn lại vội buộc lên...",
+        "gt": [
+          "embarrassment"
+        ],
+        "baseline_pred": [
+          "nervousness",
+          "embarrassment"
+        ],
+        "caliemo_pred": [
+          "embarrassment"
+        ],
+        "pragmo2d_pred": [
+          "embarrassment"
+        ]
+      }
+    ],
+    "vigo_rare_errors": [
+      {
+        "idx": 3,
+        "raw_text": "có ai ngu như tao không đơn phương con nhỏ cạnh nhà 4 năm mặc dù nó ngồi chung bàn với tao suốt mấy năm cấp 3 :(((",
+        "symbols": [
+          ":(("
+        ],
+        "gt": [
+          "embarrassment",
+          "disappointment",
+          "sadness"
+        ],
+        "baseline_pred": [
+          "remorse",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "remorse",
+          "disappointment",
+          "sadness"
+        ]
+      },
+      {
+        "idx": 5,
+        "raw_text": "Suy nghĩ thì nhiều , nỗi lo không hết",
+        "symbols": [],
+        "gt": [
+          "nervousness"
+        ],
+        "baseline_pred": [
+          "fear",
+          "nervousness",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "fear",
+          "nervousness",
+          "sadness"
+        ]
+      },
+      {
+        "idx": 9,
+        "raw_text": "Đoàn Thanh Sơn đau emmm",
+        "symbols": [],
+        "gt": [
+          "sadness",
+          "grief"
+        ],
+        "baseline_pred": [
+          "curiosity",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "sadness"
+        ]
+      },
+      {
+        "idx": 15,
+        "raw_text": "Nguyễn Thị Hoa Đúng thật 😅😅",
+        "symbols": [
+          "😅",
+          "😅"
+        ],
+        "gt": [
+          "amusement",
+          "relief"
+        ],
+        "baseline_pred": [
+          "amusement",
+          "approval"
+        ],
+        "pragmo2d_pred": [
+          "amusement",
+          "approval"
+        ]
+      },
+      {
+        "idx": 26,
+        "raw_text": "t tưởng có mình t bị ☺️",
+        "symbols": [
+          "☺️"
+        ],
+        "gt": [
+          "relief"
+        ],
+        "baseline_pred": [
+          "realization",
+          "surprise"
+        ],
+        "pragmo2d_pred": [
+          "surprise"
+        ]
+      },
+      {
+        "idx": 28,
+        "raw_text": "đó h ko đeo khẩu trang ik học, có lần nổi hứng đeo tưởng đẹp, nhỏ kế bên ns t giống audam;)",
+        "symbols": [],
+        "gt": [
+          "amusement",
+          "embarrassment"
+        ],
+        "baseline_pred": [
+          "embarrassment"
+        ],
+        "pragmo2d_pred": [
+          "embarrassment"
+        ]
+      },
+      {
+        "idx": 31,
+        "raw_text": "khổ thân con mèo :((",
+        "symbols": [
+          ":(("
+        ],
+        "gt": [
+          "sadness",
+          "grief"
+        ],
+        "baseline_pred": [
+          "caring",
+          "sadness",
+          "grief"
+        ],
+        "pragmo2d_pred": [
+          "caring",
+          "sadness",
+          "grief"
+        ]
+      },
+      {
+        "idx": 33,
+        "raw_text": "Chia tay với ny nghĩ mình không xứng đáng với cô ấy trong khi 2 đứa đang yêu đậm sâu",
+        "symbols": [],
+        "gt": [
+          "remorse",
+          "sadness",
+          "grief"
+        ],
+        "baseline_pred": [
+          "disappointment",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "remorse",
+          "disappointment",
+          "sadness"
+        ]
+      }
+    ],
+    "goemotions_disagreement_wins": [
+      {
+        "idx": 233,
+        "raw_text": "Not sad enough fo here the skeleton is dead so he can't comit sucide",
+        "raters": 4,
+        "human_soft": {
+          "disapproval": 0.25,
+          "disgust": 0.25,
+          "realization": 0.25,
+          "neutral": 0.5
+        },
+        "base_raw_top": {
+          "grief": 0.998,
+          "sadness": 0.985,
+          "disappointment": 0.586
+        },
+        "pa_p2d_raw_top": {
+          "grief": 0.973,
+          "sadness": 0.9,
+          "neutral": 0.393
+        },
+        "base_platt_on_human": {
+          "disapproval": 0.018,
+          "disgust": 0.006,
+          "realization": 0.014,
+          "neutral": 0.307
+        },
+        "pa_p2d_platt_on_human": {
+          "disapproval": 0.027,
+          "disgust": 0.008,
+          "realization": 0.016,
+          "neutral": 0.349
+        },
+        "brier_base_platt": 0.03299,
+        "brier_pa_p2d_platt": 0.01713
+      },
+      {
+        "idx": 459,
+        "raw_text": "Would I love to be a fly on your wall right now and watch this whole debacle.",
+        "raters": 5,
+        "human_soft": {
+          "approval": 0.2,
+          "love": 0.8,
+          "neutral": 0.2
+        },
+        "base_raw_top": {
+          "desire": 0.994,
+          "love": 0.983,
+          "optimism": 0.674
+        },
+        "pa_p2d_raw_top": {
+          "love": 0.989,
+          "desire": 0.767,
+          "optimism": 0.335
+        },
+        "base_platt_on_human": {
+          "approval": 0.027,
+          "love": 0.666,
+          "neutral": 0.071
+        },
+        "pa_p2d_platt_on_human": {
+          "approval": 0.011,
+          "love": 0.885,
+          "neutral": 0.042
+        },
+        "brier_base_platt": 0.01778,
+        "brier_pa_p2d_platt": 0.00341
+      },
+      {
+        "idx": 5193,
+        "raw_text": "maybe now it'll go up to 3 an hour😎",
+        "raters": 5,
+        "human_soft": {
+          "approval": 0.2,
+          "optimism": 0.2,
+          "neutral": 0.8
+        },
+        "base_raw_top": {
+          "optimism": 0.994,
+          "desire": 0.457,
+          "amusement": 0.452
+        },
+        "pa_p2d_raw_top": {
+          "optimism": 0.957,
+          "neutral": 0.595,
+          "realization": 0.241
+        },
+        "base_platt_on_human": {
+          "approval": 0.06,
+          "optimism": 0.797,
+          "neutral": 0.295
+        },
+        "pa_p2d_platt_on_human": {
+          "approval": 0.048,
+          "optimism": 0.63,
+          "neutral": 0.57
+        },
+        "brier_base_platt": 0.0227,
+        "brier_pa_p2d_platt": 0.00937
+      },
+      {
+        "idx": 815,
+        "raw_text": "Absolute queens! ❤🏳️‍🌈🏳️‍🌈🏳️‍🌈",
+        "raters": 5,
+        "human_soft": {
+          "admiration": 0.8,
+          "excitement": 0.4,
+          "love": 0.4,
+          "surprise": 0.2
+        },
+        "base_raw_top": {
+          "love": 0.814,
+          "admiration": 0.774,
+          "approval": 0.707
+        },
+        "pa_p2d_raw_top": {
+          "admiration": 0.895,
+          "love": 0.842,
+          "approval": 0.57
+        },
+        "base_platt_on_human": {
+          "admiration": 0.242,
+          "excitement": 0.003,
+          "love": 0.161,
+          "surprise": 0.002
+        },
+        "pa_p2d_platt_on_human": {
+          "admiration": 0.693,
+          "excitement": 0.006,
+          "love": 0.373,
+          "surprise": 0.002
+        },
+        "brier_base_platt": 0.02228,
+        "brier_pa_p2d_platt": 0.00899
+      },
+      {
+        "idx": 576,
+        "raw_text": "Ah good call - I dont plan to take submissions for that reason",
+        "raters": 5,
+        "human_soft": {
+          "admiration": 0.2,
+          "approval": 0.4,
+          "relief": 0.2,
+          "neutral": 0.2
+        },
+        "base_raw_top": {
+          "admiration": 0.986,
+          "gratitude": 0.872,
+          "approval": 0.714
+        },
+        "pa_p2d_raw_top": {
+          "admiration": 0.905,
+          "gratitude": 0.609,
+          "approval": 0.596
+        },
+        "base_platt_on_human": {
+          "admiration": 0.878,
+          "approval": 0.162,
+          "relief": 0.006,
+          "neutral": 0.04
+        },
+        "pa_p2d_platt_on_human": {
+          "admiration": 0.719,
+          "approval": 0.191,
+          "relief": 0.008,
+          "neutral": 0.05
+        },
+        "brier_base_platt": 0.02824,
+        "brier_pa_p2d_platt": 0.01515
+      },
+      {
+        "idx": 1690,
+        "raw_text": "Yep. In Sixth grade a boy named [NAME] just stabbed me in the stomach with a pencil.",
+        "raters": 4,
+        "human_soft": {
+          "approval": 0.25,
+          "disgust": 0.25,
+          "neutral": 0.5
+        },
+        "base_raw_top": {
+          "fear": 0.992,
+          "sadness": 0.922,
+          "nervousness": 0.906
+        },
+        "pa_p2d_raw_top": {
+          "fear": 0.926,
+          "sadness": 0.652,
+          "disgust": 0.582
+        },
+        "base_platt_on_human": {
+          "approval": 0.055,
+          "disgust": 0.029,
+          "neutral": 0.179
+        },
+        "pa_p2d_platt_on_human": {
+          "approval": 0.081,
+          "disgust": 0.048,
+          "neutral": 0.243
+        },
+        "brier_base_platt": 0.02657,
+        "brier_pa_p2d_platt": 0.01444
+      },
+      {
+        "idx": 4654,
+        "raw_text": "I just unassigned and left",
+        "raters": 5,
+        "human_soft": {
+          "approval": 0.2,
+          "disapproval": 0.4,
+          "realization": 0.2,
+          "neutral": 0.2
+        },
+        "base_raw_top": {
+          "neutral": 0.922,
+          "realization": 0.852,
+          "approval": 0.328
+        },
+        "pa_p2d_raw_top": {
+          "disappointment": 0.654,
+          "embarrassment": 0.652,
+          "neutral": 0.585
+        },
+        "base_platt_on_human": {
+          "approval": 0.041,
+          "disapproval": 0.009,
+          "realization": 0.096,
+          "neutral": 0.868
+        },
+        "pa_p2d_platt_on_human": {
+          "approval": 0.037,
+          "disapproval": 0.035,
+          "realization": 0.039,
+          "neutral": 0.559
+        },
+        "brier_base_platt": 0.02274,
+        "brier_pa_p2d_platt": 0.01199
+      },
+      {
+        "idx": 5010,
+        "raw_text": "Ugh...terrible.",
+        "raters": 5,
+        "human_soft": {
+          "anger": 0.2,
+          "annoyance": 0.4,
+          "disapproval": 0.2,
+          "disgust": 0.4
+        },
+        "base_raw_top": {
+          "fear": 0.994,
+          "disgust": 0.98,
+          "disapproval": 0.569
+        },
+        "pa_p2d_raw_top": {
+          "disgust": 0.984,
+          "fear": 0.939,
+          "annoyance": 0.405
+        },
+        "base_platt_on_human": {
+          "anger": 0.023,
+          "annoyance": 0.059,
+          "disapproval": 0.076,
+          "disgust": 0.341
+        },
+        "pa_p2d_platt_on_human": {
+          "anger": 0.022,
+          "annoyance": 0.069,
+          "disapproval": 0.079,
+          "disgust": 0.517
+        },
+        "brier_base_platt": 0.02697,
+        "brier_pa_p2d_platt": 0.01675
+      }
+    ],
+    "semeval_emoji_flips": [
+      {
+        "idx": 156,
+        "raw_text": "Lmao nah give that bitch a show 😂 she on her high horse and still miserable 😂😂😂",
+        "symbols": [
+          "😂",
+          "😂",
+          "😂",
+          "😂"
+        ],
+        "gt": [
+          "anger",
+          "disgust",
+          "sadness"
+        ],
+        "caliemo_pred": [
+          "anger",
+          "disgust",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "anger",
+          "disgust"
+        ]
+      },
+      {
+        "idx": 201,
+        "raw_text": "@billjoehughes Sounds delightful 😅",
+        "symbols": [
+          "😅"
+        ],
+        "gt": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "caliemo_pred": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "pragmo2d_pred": [
+          "joy",
+          "love",
+          "optimism",
+          "trust"
+        ]
+      },
+      {
+        "idx": 229,
+        "raw_text": "@Bombardier Joyeux anniversaire / Happy birthday Bombardier Inc. :)",
+        "symbols": [
+          ":)"
+        ],
+        "gt": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "caliemo_pred": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "pragmo2d_pred": [
+          "joy",
+          "love",
+          "optimism",
+          "trust"
+        ]
+      },
+      {
+        "idx": 247,
+        "raw_text": "@inseopirit LOL, I never got to that part actually :) ICSYV is a great show, isn't it? Tears and laughter.",
+        "symbols": [
+          ":)"
+        ],
+        "gt": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "caliemo_pred": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "pragmo2d_pred": [
+          "joy",
+          "love",
+          "optimism",
+          "trust"
+        ]
+      },
+      {
+        "idx": 357,
+        "raw_text": "Happy birthday to @LauraJillSomers! Hope you have a lovely and wonderful day. :) *fellow Cancer fist bump*",
+        "symbols": [
+          ":)"
+        ],
+        "gt": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "caliemo_pred": [
+          "joy",
+          "love",
+          "optimism"
+        ],
+        "pragmo2d_pred": [
+          "joy",
+          "love",
+          "optimism",
+          "trust"
+        ]
+      },
+      {
+        "idx": 426,
+        "raw_text": "Looking for good news today...not finding any on Twitter. Bummer. 😢 #depressing #badnews",
+        "symbols": [
+          "😢"
+        ],
+        "gt": [
+          "pessimism",
+          "sadness"
+        ],
+        "caliemo_pred": [
+          "pessimism",
+          "sadness"
+        ],
+        "pragmo2d_pred": [
+          "anger",
+          "pessimism",
+          "sadness"
+        ]
+      },
+      {
+        "idx": 497,
+        "raw_text": "Oklahoma, South Carolina, Idaho, and Louisiana I'll see you this fall 😍 #excitement",
+        "symbols": [
+          "😍"
+        ],
+        "gt": [
+          "anticipation",
+          "joy",
+          "optimism"
+        ],
+        "caliemo_pred": [
+          "anticipation",
+          "joy",
+          "optimism"
+        ],
+        "pragmo2d_pred": [
+          "anticipation",
+          "joy",
+          "optimism",
+          "trust"
+        ]
+      },
+      {
+        "idx": 548,
+        "raw_text": "@Shirley_Sein who is that? 😧",
+        "symbols": [
+          "😧"
+        ],
+        "gt": [
+          "surprise"
+        ],
+        "caliemo_pred": [
+          "surprise"
+        ],
+        "pragmo2d_pred": [
+          "anticipation"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Datasets and large binary artifacts
+data/
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+outputs/modal_results/
+outputs/q2_ceiling_analysis/
+outputs/q2_ched_analysis/
+outputs/q2_goemotions_analysis/
+outputs/q2_goemotions_human_soft/
+outputs/q2_goemotions_pa_analysis/
+outputs/q2_mve_analysis/
+outputs/q2_semeval_analysis/
+outputs/q2_step1_audit/
+outputs/q2_step3_emoji_audit/
+outputs/q2_vsmec_analysis/
+outputs/kaggle_stage/
+
+# Never commit manuscripts, private notes, or agent configs
+manuscript/
+.agent/
+.env
+*.log
+tmp*/

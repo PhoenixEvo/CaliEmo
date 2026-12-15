@@ -1,0 +1,81 @@
+{
+  "vigoemotions": {
+    "w_enc_opt": 0.163868,
+    "w_llm_opt": 0.836132,
+    "equal_weight_oof_nll": 0.1443956157152849,
+    "optimal_weight_oof_nll": 0.13610698962244916,
+    "best_single_teacher_oof_nll": 0.14094948132007548,
+    "converged": true,
+    "oof_map_equal": 0.697089,
+    "oof_map_opt": 0.681595,
+    "test_mf1_equal": 0.677823,
+    "test_mf1_opt": 0.660485,
+    "test_map_equal": 0.729535,
+    "test_map_opt": 0.718939
+  },
+  "uit_vsmec": {
+    "w_enc_opt": 0.474029,
+    "w_llm_opt": 0.525971,
+    "equal_weight_oof_nll": 0.8887996317269268,
+    "optimal_weight_oof_nll": 0.8886215746796786,
+    "best_single_teacher_oof_nll": 0.9725828527496501,
+    "converged": true,
+    "oof_map_equal": 0.70982,
+    "oof_map_opt": 0.710141,
+    "test_mf1_equal": 0.689218,
+    "test_mf1_opt": 0.685646,
+    "test_map_equal": 0.747407,
+    "test_map_opt": 0.746038
+  },
+  "semeval2018": {
+    "w_enc_opt": 0.458352,
+    "w_llm_opt": 0.541648,
+    "equal_weight_oof_nll": 0.3735737094200181,
+    "optimal_weight_oof_nll": 0.3734126840308709,
+    "best_single_teacher_oof_nll": 0.3987235969034032,
+    "converged": true,
+    "oof_map_equal": 0.629036,
+    "oof_map_opt": 0.627128,
+    "test_mf1_equal": 0.62165,
+    "test_mf1_opt": 0.621326,
+    "test_map_equal": 0.655681,
+    "test_map_opt": 0.65447
+  },
+  "goemotions": {
+    "w_enc_opt": 0.838332,
+    "w_llm_opt": 0.161668,
+    "equal_weight_oof_nll": 0.2347149685076353,
+    "optimal_weight_oof_nll": 0.22058851569146337,
+    "best_single_teacher_oof_nll": 0.22916637027002595,
+    "converged": true,
+    "oof_map_equal": 0.463296,
+    "oof_map_opt": 0.477577,
+    "test_mf1_equal": 0.532329,
+    "test_mf1_opt": 0.538302,
+    "test_map_equal": 0.502539,
+    "test_map_opt": 0.518013,
+    "goemotions_human_soft": {
+      "enc_only": {
+        "platt_soft_bce": 0.109592,
+        "platt_kl": 0.056762,
+        "platt_brier": 0.011483,
+        "platt_jsd": 0.012069,
+        "disag_bce": 0.122781
+      },
+      "cal_50_50": {
+        "platt_soft_bce": 0.111019,
+        "platt_kl": 0.058188,
+        "platt_brier": 0.011679,
+        "platt_jsd": 0.012194,
+        "disag_bce": 0.124148
+      },
+      "cal_w_opt": {
+        "platt_soft_bce": 0.10964,
+        "platt_kl": 0.05681,
+        "platt_brier": 0.011441,
+        "platt_jsd": 0.011984,
+        "disag_bce": 0.12278
+      }
+    }
+  }
+}
