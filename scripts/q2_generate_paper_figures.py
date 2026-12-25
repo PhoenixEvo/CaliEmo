@@ -32,8 +32,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SSOT_PATH = ROOT / "outputs" / "q2_master_ssot" / "master_q1_results.json"
 OUT_DIR = ROOT / "manuscript" / "Q1_CHeD_Emo" / "figures"
 
-# Okabe-Ito + Q1 Academic Palette (matches Figure 1)
+# Okabe-Ito + Publication-Grade Pure-Black Axes Palette
 PAL = {
+    "black": "#000000",
     "navy": "#1B365D",
     "blue": "#0072B2",
     "sky": "#56B4E9",
@@ -43,7 +44,7 @@ PAL = {
     "amber": "#E69F00",
     "purple": "#7A4988",
     "dark": "#1E293B",
-    "muted": "#64748B",
+    "muted": "#526075",
     "light_gray": "#CBD5E1",
     "bg_soft": "#F8FAFC",
     "bg_blue": "#F0F6FB",
@@ -55,22 +56,24 @@ PAL = {
 def configure_style() -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
-        "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
         "font.size": 9.5,
         "axes.titlesize": 10.5,
         "axes.titleweight": "bold",
+        "axes.titlecolor": PAL["black"],
         "axes.labelsize": 9.5,
-        "axes.labelcolor": PAL["dark"],
-        "axes.edgecolor": "#94A3B8",
+        "axes.labelcolor": PAL["black"],
+        "axes.edgecolor": PAL["black"],
         "axes.linewidth": 0.9,
-        "xtick.color": PAL["dark"],
-        "ytick.color": PAL["dark"],
-        "xtick.labelsize": 8.8,
-        "ytick.labelsize": 8.8,
-        "legend.fontsize": 8.4,
+        "text.color": PAL["black"],
+        "xtick.color": PAL["black"],
+        "ytick.color": PAL["black"],
+        "xtick.labelsize": 8.6,
+        "ytick.labelsize": 8.6,
+        "legend.fontsize": 8.3,
         "legend.frameon": True,
         "legend.facecolor": "white",
-        "legend.edgecolor": "#E2E8F0",
+        "legend.edgecolor": "#CBD5E1",
         "legend.framealpha": 0.95,
         "pdf.fonttype": 42,
         "ps.fonttype": 42,
@@ -113,11 +116,11 @@ def build_fig2(ssot: dict[str, Any]) -> tuple[Path, Path]:
     caliemo = ssot["vigo_ched_students"]["groups"]["ched_cal_hetero"]
 
     labels = [
-        "ViSoBERT\n(WBCE)",
-        "ViSoBERT\n(ASL)",
-        "EmoViS\n(ASL)",
-        "EmoViS\n(ASL+CB)",
-        "CaliEmo\n(97.6M)",
+        "ViSoBERT\n[CLS] (WBCE)",
+        "ViSoBERT\n[CLS] (ASL)",
+        "EmoViS\n[CLS] (ASL)",
+        "EmoViS\n[CLS] (ASL+CB)",
+        "CaliEmo\n(Mean-Pool)",
     ]
     raw_ece = [
         audits["4a_A0_cls_wbce"]["calibration"]["raw_macro_ece"],
@@ -161,14 +164,16 @@ def build_fig2(ssot: dict[str, Any]) -> tuple[Path, Path]:
     b1[-1].set_facecolor(PAL["green"])
     b2[-1].set_facecolor(PAL["sky"])
 
-    for bar, val in zip(b1, raw_ece):
-        ax1.text(bar.get_x() + bar.get_width() / 2, val + 0.005, f"{val:.3f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold", color=PAL["dark"])
-    for bar, val in zip(b2, cal_ece):
-        ax1.text(bar.get_x() + bar.get_width() / 2, val + 0.005, f"{val:.3f}", ha="center", va="bottom", fontsize=7.6, color=PAL["muted"])
+    for idx, (bar, val) in enumerate(zip(b1, raw_ece)):
+        dx = -0.035 if idx == len(b1) - 1 else 0.0
+        ax1.text(bar.get_x() + bar.get_width() / 2 + dx, val + 0.005, f"{val:.3f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=PAL["black"])
+    for idx, (bar, val) in enumerate(zip(b2, cal_ece)):
+        dx = 0.035 if idx == len(b2) - 1 else 0.0
+        ax1.text(bar.get_x() + bar.get_width() / 2 + dx, val + 0.005, f"{val:.3f}", ha="center", va="bottom", fontsize=7.4, color=PAL["muted"])
 
-    # Clean visual callout for ASL 6.5x collapse (wide open space left of legend)
+    # Clean plain-text callout for ASL 6.5-7.0x collapse (no dashboard pill box)
     ax1.annotate(
-        "6.5x ASL Collapse\n(~3x cut via T-scaling)",
+        "6.5-7.0x ASL collapse\n(~3x cut via T-scaling)",
         xy=(1.0 - w / 2, raw_ece[1] + 0.018),
         xytext=(1.02, 0.272),
         ha="center",
@@ -176,14 +181,13 @@ def build_fig2(ssot: dict[str, Any]) -> tuple[Path, Path]:
         fontsize=8.0,
         fontweight="bold",
         color=PAL["vermil"],
-        bbox=dict(boxstyle="round,pad=0.26", facecolor=PAL["bg_vermil"], edgecolor=PAL["vermil"], linewidth=0.9),
-        arrowprops=dict(arrowstyle="-|>", color=PAL["vermil"], lw=1.2),
+        arrowprops=dict(arrowstyle="-|>", color=PAL["black"], lw=1.0),
     )
     ax1.set_xticks(x)
-    ax1.set_xticklabels(labels)
+    ax1.set_xticklabels(labels, fontsize=8.0)
     ax1.set_ylim(0, 0.305)
     ax1.set_ylabel("Macro-ECE (Lower is Better)")
-    ax1.set_title("(a) Probability Calibration Collapse on ViGoEmotions", pad=10, color=PAL["navy"])
+    ax1.set_title("(a) Probability Calibration Collapse on ViGoEmotions", pad=10, color=PAL["black"])
     ax1.legend(loc="upper right", ncol=1, fontsize=8.0)
 
     # Panel (b): Greedy vs Nested-CV EB-Shrunk Val-Test Gap
@@ -193,25 +197,24 @@ def build_fig2(ssot: dict[str, Any]) -> tuple[Path, Path]:
 
     for i, (gv, ev) in enumerate(zip(greedy_gap, eb_gap)):
         pct = (ev - gv) / gv * 100.0
-        ax2.text(x[i] - w / 2, gv + 0.06, f"+{gv:.2f}", ha="center", va="bottom", fontsize=7.6, color=PAL["dark"])
-        ax2.text(x[i] + w / 2, ev + 0.06, f"+{ev:.2f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=PAL["green_dark"])
+        ax2.text(x[i] - w / 2, gv + 0.06, f"+{gv:.2f}", ha="center", va="bottom", fontsize=7.5, color=PAL["black"])
+        ax2.text(x[i] + w / 2, ev + 0.06, f"+{ev:.2f}", ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=PAL["green_dark"])
         ax2.text(
             x[i],
-            max(gv, ev) + 0.34,
+            max(gv, ev) + 0.29,
             f"{pct:.0f}%",
             ha="center",
             va="bottom",
-            fontsize=7.8,
+            fontsize=8.0,
             fontweight="bold",
             color=PAL["green_dark"],
-            bbox=dict(boxstyle="round,pad=0.16", facecolor=PAL["bg_green"], edgecolor=PAL["green"], linewidth=0.6),
         )
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels(labels)
+    ax2.set_xticklabels(labels, fontsize=8.0)
     ax2.set_ylim(0, 3.25)
     ax2.set_ylabel("Val - Test Macro-F1 Gap (pts, Lower is Better)")
-    ax2.set_title("(b) Threshold Overfitting Reduction via EB Shrinkage", pad=10, color=PAL["navy"])
+    ax2.set_title("(b) Threshold Overfitting Reduction via EB Shrinkage", pad=10, color=PAL["black"])
     ax2.legend(loc="upper right", ncol=1)
 
     return save_fig(fig, "fig2_calibration_threshold_audit")
@@ -259,7 +262,7 @@ def build_fig3(ssot: dict[str, Any]) -> tuple[Path, Path]:
         ax.axhspan(-0.7, 5.05, color="#F8FAFC", zorder=0)
         ax.axhspan(5.05, 10.75, color=PAL["bg_green"], alpha=0.55, zorder=0)
         ax.axhline(5.05, color="#94A3B8", linestyle="-", linewidth=0.95, zorder=1)
-        ax.axvline(0.0, color=PAL["dark"], linestyle="--", linewidth=1.0, alpha=0.75, zorder=2)
+        ax.axvline(0.0, color=PAL["black"], linestyle="--", linewidth=1.0, alpha=0.85, zorder=2)
         clean_ax(ax, "x")
 
     for label, src, key, cat, yi in rows:
@@ -308,21 +311,20 @@ def build_fig3(ssot: dict[str, Any]) -> tuple[Path, Path]:
     ax2.text(cafe_delta - 0.10, 2.35, "CafeBERT 5f\n(+3.05)", ha="right", va="center", fontsize=7.8, fontweight="bold", color=PAL["blue"])
     ax2.text(qwen_delta + 0.10, 2.35, "Qwen-7B 3f\n(+3.20)", ha="left", va="center", fontsize=7.8, fontweight="bold", color=PAL["purple"])
 
-    # Section headers cleanly placed in their own empty header strips
-    ax1.text(-1.28, 10.46, "Compact 97-101M Distilled Students (* p_holm <= 0.011)", fontsize=8.1, fontweight="bold", color=PAL["green_dark"], va="center")
-    ax1.text(-1.28, 4.72, "97M Hard-Label Controls (All NS, p_holm = 1.0)", fontsize=8.1, fontweight="bold", color=PAL["muted"], va="center")
+    # Section headers cleanly placed in their own empty header strips (proper math p_Holm)
+    ax1.text(-1.28, 10.46, r"Compact 97-101M Distilled Students ($^*p_{\mathrm{Holm}} \leq 0.011$)", fontsize=8.0, fontweight="bold", color=PAL["green_dark"], va="center")
+    ax1.text(-1.28, 4.72, r"97-102M Hard-Label Controls (All NS, $p_{\mathrm{Holm}} = 1.0$)", fontsize=8.0, fontweight="bold", color=PAL["muted"], va="center")
 
-    # Callout on Random Graph refutation pointing right at Random Graph Control (y=3.0)
+    # Plain-text callout on Random Graph refutation (no exclamation mark or pill box)
     ax1.annotate(
-        "Beats real PMI graph!",
+        "Exceeds PMI graph",
         xy=(1.28, 3.0),
         xytext=(2.18, 2.15),
-        fontsize=7.7,
+        fontsize=7.8,
         fontweight="bold",
         color=PAL["vermil"],
         va="center",
-        bbox=dict(boxstyle="round,pad=0.18", facecolor=PAL["bg_vermil"], edgecolor=PAL["vermil"], linewidth=0.7),
-        arrowprops=dict(arrowstyle="-|>", color=PAL["vermil"], lw=1.05),
+        arrowprops=dict(arrowstyle="-|>", color=PAL["black"], lw=1.0),
     )
 
     ax1.set_yticks(ys)
@@ -330,15 +332,15 @@ def build_fig3(ssot: dict[str, Any]) -> tuple[Path, Path]:
     for tick_label, r in zip(ax1.get_yticklabels(), rows):
         if r[3] in ("caliemo", "caliemo_best"):
             tick_label.set_fontweight("bold")
-            tick_label.set_color(PAL["navy"])
+            tick_label.set_color(PAL["black"])
 
     ax1.set_xlim(-1.4, 4.0)
     ax2.set_xlim(-1.0, 5.25)
     ax1.set_ylim(-0.7, 10.75)
     ax1.set_xlabel(r"$\Delta$ Macro-F1 vs. ViSoBERT WBCE (pts, 95% CI)")
     ax2.set_xlabel(r"$\Delta$ Macro-AP vs. ViSoBERT WBCE (pts, 95% CI)")
-    ax1.set_title("(a) Paired Macro-F1 Gains (ViGoEmotions, n = 2,067)", pad=10, color=PAL["navy"])
-    ax2.set_title("(b) Paired Macro-AP Gains & Teacher Parity", pad=10, color=PAL["navy"])
+    ax1.set_title("(a) Paired Macro-F1 Gains (ViGoEmotions, n = 2,067)", pad=10, color=PAL["black"])
+    ax2.set_title("(b) Paired Macro-AP Gains & Teacher Parity", pad=10, color=PAL["black"])
 
     return save_fig(fig, "fig3_falsification_and_distillation")
 
@@ -347,14 +349,14 @@ def build_fig3(ssot: dict[str, Any]) -> tuple[Path, Path]:
 # FIGURE 4: Cross-Benchmark Macro-F1 Generalization & A100 Pareto Frontier
 # =============================================================================
 def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
-    # Panel (a) data strictly from SSOT + verified published external SOTA
+    # Panel (a) data strictly from SSOT + strongest cited published external references in Table 6
     benchmarks = [
         "ViGoEmotions\n(VI, 28 cls)",
         "UIT-VSMEC\n(VI, 7 cls)",
         "SemEval-2018\n(EN, 11 cls)",
         "GoEmotions\n(EN, 28 cls)",
     ]
-    pub_sota = [0.6150, 0.6588, 0.5780, 0.4600]  # EACL'26, EMNLP'23, EACL'21, ACL'20
+    pub_ref = [0.6150, 0.6588, 0.5780, 0.5230]  # EACL'26, EMNLP'23, EACL'21, ICASSP'23 Demux-Intra
 
     base_mf1 = [
         ssot["vigo_ched_students"]["groups"]["vigo_baseline_wbce"]["ensemble_shrunk"]["test_macro_f1"],
@@ -381,8 +383,8 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
         ssot["semeval2018_results"]["groups"]["teacher_cal_hetero"]["ensemble_shrunk"]["test_macro_f1"],
         ssot["goemotions_results"]["groups"]["teacher_pa_opt"]["ensemble_shrunk"]["test_macro_f1"],
     ]
-    # Stars indicate Holm-Bonferroni p < 0.05 on primary test metric (MF1 or mAP)
-    student_stars = ["*", "*", "*", "*"]
+    # Stars indicate Holm-Bonferroni p < 0.05 on test Macro-F1 (UIT-VSMEC: text-only CaliEmo reaches p_holm=0.021 on mAP)
+    student_stars = ["*", "", "*", "*"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.6, 4.75), gridspec_kw={"width_ratios": [1.32, 1.0], "wspace": 0.24})
 
@@ -392,7 +394,7 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
     w = 0.155
     offsets = [-2 * w, -w, 0.0, w, 2 * w]
     series = [
-        (pub_sota, PAL["light_gray"], "#64748B", "Published SOTA"),
+        (pub_ref, PAL["light_gray"], "#64748B", "Strongest Cited Ref."),
         (base_mf1, PAL["sky"], "white", "Matched Baseline (97-125M)"),
         (uncal_mf1, PAL["amber"], "white", "Uncal. Hetero KD"),
         (best_student_mf1, PAL["green"], "white", "CaliEmo Student (97-128M)"),
@@ -405,13 +407,13 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
             for i, (bar, v) in enumerate(zip(bars, vals)):
                 # Raise label slightly higher on ViGoEmotions so it never touches the taller teacher bar
                 dy_txt = 0.011 if i == 0 else 0.008
-                dx_txt = -0.025 if i == 0 else 0.0
+                dx_txt = -0.060 if i == 0 else 0.0
                 ax1.text(
                     bar.get_x() + bar.get_width() / 2 + dx_txt, v + dy_txt,
                     f"{v:.3f}{student_stars[i]}",
                     ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=PAL["green_dark"],
                 )
-        elif lbl == "Published SOTA":
+        elif lbl == "Strongest Cited Ref.":
             for bar, v in zip(bars, vals):
                 ax1.text(
                     bar.get_x() + bar.get_width() / 2, v + 0.005,
@@ -419,22 +421,21 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
                     ha="center", va="bottom", fontsize=6.6, color=PAL["muted"],
                 )
 
-    # Highlight compact student beating 7.6B teacher on UIT-VSMEC (left of legend, zero overlap!)
+    # Highlight compact student exceeding 7.6B teacher on UIT-VSMEC (plain text + thin black arrow)
     ax1.annotate(
-        "100.7M beats\n7.63B Teacher!",
+        "100.7M exceeds\n7.63B Teacher",
         xy=(1 + w, best_student_mf1[1] + 0.028),
         xytext=(0.76, 0.770),
         ha="center", va="center",
         fontsize=7.6, fontweight="bold", color=PAL["green_dark"],
-        bbox=dict(boxstyle="round,pad=0.20", facecolor=PAL["bg_green"], edgecolor=PAL["green"], linewidth=0.8),
-        arrowprops=dict(arrowstyle="-|>", color=PAL["green_dark"], lw=1.1, connectionstyle="arc3,rad=-0.12"),
+        arrowprops=dict(arrowstyle="-|>", color=PAL["black"], lw=1.0, connectionstyle="arc3,rad=-0.10"),
     )
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(benchmarks)
     ax1.set_ylim(0.40, 0.83)
     ax1.set_ylabel("Test Macro-F1 (Higher is Better)")
-    ax1.set_title("(a) Four-Benchmark Generalization (* p_holm < 0.05)", pad=10, color=PAL["navy"])
+    ax1.set_title(r"(a) Four-Benchmark Generalization ($^*$ MF1 $p_{\mathrm{Holm}} < 0.05$)", pad=10, color=PAL["black"])
     ax1.legend(loc="upper right", ncol=1, fontsize=7.4, framealpha=0.96)
 
     # Panel (b): NVIDIA A100-80GB Deployment Pareto Frontier
@@ -449,43 +450,43 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
             lat["ViSoBERT-97M (CHeD-Emo)"]["batches"]["bs_32"]["samples_per_sec"] / ssot["latency_pareto_a100"]["speedup_vs_full_kfold_teacher_5cafe_3qwen"]["bs_32"],
             vigo_t["teacher_cal_hetero"]["ensemble_shrunk"]["test_macro_ap"],
             lat["CafeBERT-560M (Teacher)"]["batches"]["bs_32"]["peak_vram_mb"] + lat["Qwen2.5-7B-Instruct LoRA (Teacher)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "K-Fold Teacher\n(7.63B, 20.7 GB)",
+            "K-Fold Teacher\n(7.63B, 20.3 GiB)",
             PAL["navy"], "s", (14, 12), "left",
         ),
         (
             lat["Qwen2.5-7B-Instruct LoRA (Teacher)"]["batches"]["bs_32"]["samples_per_sec"],
             vigo_t["teacher_qwen25_7b_3fold"]["ensemble_shrunk"]["test_macro_ap"],
             lat["Qwen2.5-7B-Instruct LoRA (Teacher)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "Qwen2.5-7B\n(17.1 GB)",
+            "Qwen2.5-7B\n(16.7 GiB)",
             PAL["purple"], "o", (12, -4), "left",
         ),
         (
             lat["CafeBERT-560M (Teacher)"]["batches"]["bs_32"]["samples_per_sec"],
             vigo_t["teacher_cafebert_5fold"]["ensemble_shrunk"]["test_macro_ap"],
             lat["CafeBERT-560M (Teacher)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "CafeBERT-560M\n(3.6 GB)",
+            "CafeBERT-560M\n(3.54 GiB)",
             PAL["blue"], "o", (-14, -14), "right",
         ),
         (
             lat["ViSoBERT-97M (CHeD-Emo)"]["batches"]["bs_32"]["samples_per_sec"],
             vigo_s["vigo_baseline_wbce"]["ensemble_shrunk"]["test_macro_ap"],
             lat["ViSoBERT-97M (CHeD-Emo)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "ViSoBERT Base\n(0.67 GB)",
+            "ViSoBERT Base\n(0.66 GiB)",
             PAL["muted"], "o", (-12, 0), "right",
         ),
         (
             lat["ViSoBERT-97M (CHeD-Emo)"]["batches"]["bs_32"]["samples_per_sec"],
             vigo_s["ched_cal_hetero"]["ensemble_shrunk"]["test_macro_ap"],
             lat["ViSoBERT-97M (CHeD-Emo)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "CaliEmo (97.6M)\n(0.67 GB)",
+            "CaliEmo (97.6M)\n(0.66 GiB)",
             PAL["blue"], "D", (12, -24), "right",
         ),
         (
             lat["ViSoBERT-99M (CHeD-Emo + PRAGMO-2d)"]["batches"]["bs_32"]["samples_per_sec"],
             vigo_s["ched_cal_hetero_pragmo2d"]["ensemble_shrunk"]["test_macro_ap"],
             lat["ViSoBERT-99M (CHeD-Emo + PRAGMO-2d)"]["batches"]["bs_32"]["peak_vram_mb"],
-            "CaliEmo+PRAGMO-2d\n(100.7M, 1.07 GB)",
-            PAL["green"], "*", (16, 30), "right",
+            "CaliEmo+PRAGMO-2d\n(100.7M, 1.04 GiB)",
+            PAL["green"], "*", (-8, 34), "center",
         ),
     ]
 
@@ -515,13 +516,12 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
         "",
         xy=(pts[4][0] * 0.92, 0.6845),
         xytext=(pts[1][0] * 1.15, 0.6845),
-        arrowprops=dict(arrowstyle="<->", color=PAL["vermil"], lw=1.3),
+        arrowprops=dict(arrowstyle="<->", color=PAL["black"], lw=1.15),
     )
     ax2.text(
-        np.sqrt(pts[1][0] * pts[4][0]), 0.6858,
-        "32x vs Qwen-7B | 107.5x vs K-Fold",
+        np.sqrt(pts[1][0] * pts[4][0]), 0.6860,
+        "32.0x vs. Qwen-7B | 107.5x vs. K-Fold",
         ha="center", va="bottom", fontsize=7.7, fontweight="bold", color=PAL["vermil"],
-        bbox=dict(boxstyle="round,pad=0.16", facecolor=PAL["bg_vermil"], edgecolor=PAL["vermil"], linewidth=0.7),
     )
 
     ax2.set_xscale("log")
@@ -529,7 +529,7 @@ def build_fig4(ssot: dict[str, Any]) -> tuple[Path, Path]:
     ax2.set_ylim(0.665, 0.737)
     ax2.set_xlabel("Throughput on A100-80GB (samples/s, bs=32, log)")
     ax2.set_ylabel("ViGoEmotions Macro-AP")
-    ax2.set_title("(b) Deployment Efficiency Pareto (Bubble = VRAM)", pad=10, color=PAL["navy"])
+    ax2.set_title("(b) Deployment Efficiency Pareto (Bubble = GiB VRAM)", pad=10, color=PAL["black"])
     ax2.legend(loc="lower left", fontsize=7.8)
 
     return save_fig(fig, "fig4_cross_benchmark_and_pareto")
@@ -570,11 +570,13 @@ def build_fig5(ssot: dict[str, Any]) -> tuple[Path, Path]:
     b1[5].set_facecolor(PAL["navy"])
 
     for i, (rv, pv, ece) in enumerate(zip(raw_bce, platt_bce, raw_ece)):
-        ax1.text(x[i] - w / 2, rv + 0.004, f"{rv:.3f}", ha="center", va="bottom", fontsize=7.4, fontweight="bold", color=PAL["dark"])
-        ax1.text(x[i] + w / 2, pv + 0.004, f"{pv:.3f}", ha="center", va="bottom", fontsize=7.2, color=PAL["muted"])
-        # Concise ECE badge inside/below top
+        dx_r = -0.055 if i == 5 else 0.0
+        dx_p = 0.055 if i == 5 else 0.0
+        ax1.text(x[i] - w / 2 + dx_r, rv + 0.004, f"{rv:.3f}", ha="center", va="bottom", fontsize=7.2, fontweight="bold", color=PAL["black"])
+        ax1.text(x[i] + w / 2 + dx_p, pv + 0.004, f"{pv:.3f}", ha="center", va="bottom", fontsize=7.0, color=PAL["muted"])
+        # Concise ECE label above each pair
         ax1.text(
-            x[i], max(rv, pv) + 0.021,
+            x[i], max(rv, pv) + 0.022,
             f"ECE {ece:.3f}",
             ha="center", va="bottom", fontsize=6.9,
             fontweight="bold" if i in (2, 3, 5) else "normal",
@@ -582,20 +584,19 @@ def build_fig5(ssot: dict[str, Any]) -> tuple[Path, Path]:
         )
 
     ax1.annotate(
-        "-57% Raw SoftBCE\n(Zero Post-Hoc Scaling)",
+        "-57% Raw SoftBCE\n(zero post-hoc scaling)",
         xy=(5 - w / 2, raw_bce[5] + 0.044),
         xytext=(4.32, 0.305),
         ha="center", va="center",
         fontsize=7.7, fontweight="bold", color=PAL["navy"],
-        bbox=dict(boxstyle="round,pad=0.22", facecolor=PAL["bg_blue"], edgecolor=PAL["blue"], linewidth=0.85),
-        arrowprops=dict(arrowstyle="-|>", color=PAL["navy"], lw=1.15, connectionstyle="arc3,rad=-0.10"),
+        arrowprops=dict(arrowstyle="-|>", color=PAL["black"], lw=1.0, connectionstyle="arc3,rad=-0.08"),
     )
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels_a, fontsize=8.2)
     ax1.set_ylim(0, 0.342)
     ax1.set_ylabel("Human SoftBCE (Lower is Better)")
-    ax1.set_title("(a) Prior Shift vs. Platt Calibration (GoEmotions Raw)", pad=10, color=PAL["navy"])
+    ax1.set_title("(a) Prior Shift vs. Platt Calibration (GoEmotions Raw)", pad=10, color=PAL["black"])
     ax1.legend(loc="upper left", fontsize=7.9)
 
     # Panel (b): Post-Platt SoftBrier vs SoftJSD on 4,620 Disagreement Rows
@@ -606,7 +607,7 @@ def build_fig5(ssot: dict[str, Any]) -> tuple[Path, Path]:
         ("goemo_ched_cal_hetero", "CaliEmo (50/50)", PAL["vermil"], "o", 70, (8, -9), "left"),
         ("goemo_ched_cal_hetero_pragmo2d", "CaliEmo+PRAGMO", PAL["vermil"], "^", 70, (0, 10), "center"),
         ("goemo_ched_pa_opt", "CaliEmo-PA (125M)", PAL["sky"], "D", 78, (0, -13), "center"),
-        ("goemo_ched_pa_opt_pragmo2d", "CaliEmo-PA + PRAGMO-2d\n(128M, p_holm <= 0.047)", PAL["green"], "*", 225, (9, -2), "left"),
+        ("goemo_ched_pa_opt_pragmo2d", "CaliEmo-PA + PRAGMO-2d\n" + r"(128M, $p_{\mathrm{Holm}} \leq 0.047$)", PAL["green"], "*", 225, (9, -2), "left"),
         ("teacher_encoder", "RoBERTa-L (3f, 355M)", PAL["blue"], "s", 75, (8, -1), "left"),
         ("teacher_pa_opt", "Teacher CaliEmo-PA (7.4B)", PAL["navy"], "s", 88, (8, -2), "left"),
     ]
@@ -637,7 +638,7 @@ def build_fig5(ssot: dict[str, Any]) -> tuple[Path, Path]:
         f"Off-scale: Qwen2.5-7B ({q_dis['soft_brier']:.4f}, {q_dis['soft_jsd']:.4f})\nLower-left = Closer to 211K Human Raters",
         transform=ax2.transAxes, ha="left", va="top",
         fontsize=7.3, color=PAL["muted"],
-        bbox=dict(boxstyle="round,pad=0.24", facecolor="white", edgecolor="#CBD5E1", linewidth=0.75),
+        bbox=dict(boxstyle="square,pad=0.22", facecolor="white", edgecolor="#CBD5E1", linewidth=0.6),
     )
 
     ax2.set_xlim(0.01184, 0.01227)
@@ -645,7 +646,7 @@ def build_fig5(ssot: dict[str, Any]) -> tuple[Path, Path]:
     ax2.set_ylim(0.01220, 0.01251)
     ax2.set_xlabel("Post-Platt SoftBrier (4,620 Disagreement Rows)")
     ax2.set_ylabel("Post-Platt SoftJSD (4,620 Disagreement Rows)")
-    ax2.set_title("(b) Disagreement Soft-Label Alignment (n = 4,620)", pad=10, color=PAL["navy"])
+    ax2.set_title("(b) Disagreement Soft-Label Alignment (n = 4,620)", pad=10, color=PAL["black"])
 
     return save_fig(fig, "fig5_human_disagreement_pareto")
 
@@ -729,12 +730,12 @@ def main() -> None:
     build_combined_deck([
         (
             "Figure 2: Probability Calibration Collapse & Empirical-Bayes Thresholding",
-            "ASL inflates Macro-ECE by 6.5x on ViGoEmotions; nested-CV EB shrinkage cuts Val-Test Macro-F1 overfitting gaps by 24-69%.",
+            "ASL inflates Macro-ECE by 6.5-7.0x on ViGoEmotions; nested-CV EB shrinkage cuts Val-Test Macro-F1 overfitting gaps by 24-69%.",
             p2,
         ),
         (
             "Figure 3: Disconfirming-Control Falsification Audit vs. CaliEmo Distillation",
-            "Hard-label 97M architectures stall under rigorous controls; CaliEmo + PRAGMO-2d surpasses both individual K-fold teachers in Macro-AP.",
+            "Hard-label 97-102M architectures stall under rigorous controls; CaliEmo + PRAGMO-2d surpasses both individual K-fold teachers in Macro-AP.",
             p3,
         ),
         (

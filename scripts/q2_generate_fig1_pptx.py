@@ -1,22 +1,16 @@
 """
-Generate Q1 Publication-Grade Figure 1 (CaliEmo Architecture Overview) using the
-compact 3-panel asymmetric architecture convention of top-tier multimodal KD
-papers (SUMMER arXiv:2503.23721 Fig. 2; CorrKD arXiv:2404.16456 Fig. 2):
-
+Generate Publication-Grade Figure 1 (CaliEmo Architecture Overview) following
+top-tier journal/conference visual standards:
   - Compact widescreen aspect ratio: 13.333 x 4.98 in (2.68 : 1) for Elsevier 2-col.
-  - Panel (a) Top-Left:    Offline Teacher Calibration (D_train only) -> emits q_cal
-                           directly via a horizontal dashed arrow into KD Loss.
-  - Panel (b) Bottom-Left: Compact Student + PRAGMO-2d (Online Forward) -> emits h'
-                           directly via a horizontal solid arrow into Linear Head.
-  - Panel (c) Right:       Distillation & Online Prediction (Dual-Target KD Loss on
-                           top; Linear Head -> EB Thresholds -> generalized multi-label
-                           vector y_hat in {0,1}^K on bottom).
-  - Zero arrow defects: every connector >= 0.30 in, zero arrows piercing container
-    borders (borderless soft tint behind PRAGMO-2d branch), clean bottom Legend.
-  - Pure architectural figure: zero experimental benchmark metrics, zero hardcoded
-    English class names or fabricated decimal scores.
+  - Pure-black primary hierarchy (#000000) for text, box borders, and inference arrows.
+  - Single dashed warm-orange channel (#C46D1B) for offline Stage 1 flow & closed
+    gradient update loop (grad_theta_S L_KD -> Student).
+  - Minimalist 3D layered encoder slabs distinguishing Frozen/Offline weights
+    (ice-blue) from Trainable Student / LoRA / Gate weights (warm-amber).
+  - Real test-split input excerpt (with pure-vector symbol chip) and soft-target
+    probability bar thumbnail (no hardcoded benchmark scores or dashboard pills).
   - Dual backend: editable native PowerPoint (.pptx) + vector PDF + 300-DPI PNG.
-  - Zero icons or literal emoji in source code.
+  - Zero literal emoji or non-ASCII icons in source code.
 """
 from __future__ import annotations
 
@@ -27,7 +21,7 @@ from typing import Sequence
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyBboxPatch, Polygon
+from matplotlib.patches import Circle, FancyBboxPatch, Polygon, Rectangle
 from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.dml import MSO_LINE_DASH_STYLE
@@ -40,38 +34,34 @@ from pptx.util import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 OUT_DIR = ROOT / "manuscript" / "Q1_CHeD_Emo" / "figures"
 
-# Compact Q1 Elsevier 2-column widescreen aspect ratio (2.68 : 1)
 W_IN = 13.333
 H_IN = 4.98
 
-# Okabe-Ito Colorblind-Safe Academic Palette
+# Minimal Publication-Grade Palette (Pure Black + Ice-Blue Frozen + Warm-Amber Trainable)
 HEX = {
-    "navy": "#1B365D",
-    "blue": "#0072B2",
-    "sky": "#56B4E9",
-    "green": "#009E73",
-    "green_dark": "#006B4E",
-    "vermil": "#D55E00",
-    "amber": "#E69F00",
-    "purple": "#7A4988",
-    "purple_dark": "#553061",
-    "dark": "#1E293B",
-    "muted": "#526075",
-    "border": "#94A3B8",
+    "black": "#000000",
+    "subtext": "#374151",
     "white": "#FFFFFF",
-    "bg_blue": "#F3F8FC",
-    "bg_green": "#F1FAF6",
-    "bg_amber": "#FEF6E4",
-    "bg_vermil": "#FEF3EB",
-    "bg_gray": "#F8FAFC",
-    "pill_blue": "#E0EEF8",
-    "pill_green": "#DCF4EA",
+    "stage_bg": "#F8F9FA",
+    "stage_edge": "#CBD5E1",
+    "frozen_fill": "#E6F0FA",
+    "frozen_tint": "#F0F6FC",
+    "frozen_edge": "#3B6EA5",
+    "train_fill": "#FDF0D5",
+    "train_tint": "#FEF8EB",
+    "train_edge": "#B87A1E",
+    "grad_orange": "#C46D1B",
+    "soft_bar": "#3B6EA5",
+    "active_fill": "#E3F5EC",
+    "active_edge": "#007A5A",
+    "inactive_fill": "#F3F4F6",
+    "chip_accent": "#C46D1B",
 }
 
-FONT_PPT = "Calibri"
+FONT_PPT = "Arial"
 plt.rcParams.update({
     "font.family": "sans-serif",
-    "font.sans-serif": ["DejaVu Sans", "Arial", "Helvetica"],
+    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
     "mathtext.fontset": "dejavusans",
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
@@ -85,9 +75,9 @@ def _rgb(key: str) -> RGBColor:
 
 def _mpl_dash(dash: str | None) -> str | tuple:
     if dash == "dash":
-        return (0, (4.2, 2.4))
+        return (0, (4.0, 2.2))
     if dash == "dot":
-        return (0, (1.5, 2.0))
+        return (0, (1.4, 1.9))
     return "-"
 
 
@@ -161,20 +151,20 @@ class DualCanvas:
         h: float,
         *,
         fill: str = "white",
-        border: str | None = "border",
-        border_pt: float = 1.2,
+        border: str | None = "black",
+        border_pt: float = 0.9,
         dash: str | None = None,
-        radius_in: float = 0.08,
+        radius_in: float = 0.04,
         lines_ppt: Sequence[tuple[str, float, bool, str]] | None = None,
         lines_mpl: Sequence[tuple[str, float, bool, str]] | None = None,
         align: str = "center",
         va: str = "center",
     ) -> None:
-        shape = self.slide.shapes.add_shape(
-            MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h)
-        )
-        adj = min(0.45, max(0.03, radius_in / max(min(w, h), 1e-3)))
-        shape.adjustments[0] = adj
+        shape_type = MSO_SHAPE.ROUNDED_RECTANGLE if radius_in > 0.0 else MSO_SHAPE.RECTANGLE
+        shape = self.slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
+        if radius_in > 0.0:
+            adj = min(0.45, max(0.02, radius_in / max(min(w, h), 1e-3)))
+            shape.adjustments[0] = adj
         shape.fill.solid()
         shape.fill.fore_color.rgb = _rgb(fill)
         if border is None or border_pt <= 0:
@@ -208,18 +198,183 @@ class DualCanvas:
 
         z = self._next_z()
         ec = "none" if (border is None or border_pt <= 0) else HEX[border]
-        patch = FancyBboxPatch(
-            (x, y), w, h,
-            boxstyle=f"round,pad=0.0,rounding_size={radius_in}",
-            facecolor=HEX[fill],
-            edgecolor=ec,
-            linewidth=0.0 if ec == "none" else border_pt,
-            linestyle=_mpl_dash(dash),
-            zorder=z,
-        )
+        if radius_in > 0.0:
+            patch = FancyBboxPatch(
+                (x, y), w, h,
+                boxstyle=f"round,pad=0.0,rounding_size={radius_in}",
+                facecolor=HEX[fill],
+                edgecolor=ec,
+                linewidth=0.0 if ec == "none" else border_pt,
+                linestyle=_mpl_dash(dash),
+                zorder=z,
+            )
+        else:
+            patch = Rectangle(
+                (x, y), w, h,
+                facecolor=HEX[fill],
+                edgecolor=ec,
+                linewidth=0.0 if ec == "none" else border_pt,
+                linestyle=_mpl_dash(dash),
+                zorder=z,
+            )
         self.ax.add_patch(patch)
         if lines_mpl or lines_ppt:
             self._draw_mpl_lines(x, y, w, h, lines_mpl or lines_ppt or [], align=align, va=va, zorder=z)
+
+    def layer_stack(
+        self,
+        x: float,
+        y: float,
+        w: float,
+        h: float,
+        *,
+        fill: str = "frozen_fill",
+        edge: str = "frozen_edge",
+        front_fill: str | None = None,
+        front_edge: str | None = None,
+        n_layers: int = 3,
+        dx: float = 0.055,
+        dy: float = -0.045,
+        border_pt: float = 0.9,
+        lines_ppt: Sequence[tuple[str, float, bool, str]] | None = None,
+        lines_mpl: Sequence[tuple[str, float, bool, str]] | None = None,
+    ) -> None:
+        """Minimalist stacked encoder slabs (Frozen vs Trainable visual cue)."""
+        for i in range(n_layers - 1, -1, -1):
+            is_front = i == 0
+            f_col = (front_fill or fill) if is_front else fill
+            e_col = (front_edge or edge) if is_front else edge
+            self.round_box(
+                x + i * dx,
+                y + i * dy,
+                w,
+                h,
+                fill=f_col,
+                border=e_col,
+                border_pt=border_pt if is_front else border_pt * 0.8,
+                radius_in=0.02,
+                lines_ppt=lines_ppt if is_front else None,
+                lines_mpl=lines_mpl if is_front else None,
+            )
+
+    def mini_soft_bars(self, x: float, y: float, w: float, h: float) -> None:
+        """Compact schematic soft-target probability bar thumbnail (no hardcoded scores)."""
+        vals = [0.16, 0.72, 0.34, 0.88, 0.22, 0.44]
+        n = len(vals)
+        gap = 0.028
+        bw = (w - gap * (n - 1)) / n
+        base_y = y + h
+        for i, v in enumerate(vals):
+            bh = v * (h - 0.04)
+            bx = x + i * (bw + gap)
+            self.round_box(
+                bx, base_y - bh, bw, bh,
+                fill="soft_bar", border=None, border_pt=0.0, radius_in=0.0,
+            )
+        self.divider_line(x - 0.03, base_y, x + w + 0.03, base_y, color="black", width_pt=0.85)
+
+    def vector_symbol_chip(self, cx: float, cy: float, size: float = 0.14) -> None:
+        """Crisp pure-vector heart polygon (zero Unicode emoji in source code)."""
+        shape = self.slide.shapes.add_shape(
+            MSO_SHAPE.HEART,
+            Inches(cx - size / 2.0),
+            Inches(cy - size / 2.0),
+            Inches(size),
+            Inches(size),
+        )
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = _rgb("chip_accent")
+        shape.line.color.rgb = _rgb("black")
+        shape.line.width = Pt(0.45)
+        shape.shadow.inherit = False
+
+        pts = []
+        for k in range(48):
+            t = 2.0 * math.pi * k / 48.0
+            hx = 16.0 * (math.sin(t) ** 3)
+            hy = -(13.0 * math.cos(t) - 5.0 * math.cos(2.0 * t) - 2.0 * math.cos(3.0 * t) - math.cos(4.0 * t))
+            pts.append((cx + hx * size / 34.0, cy + hy * size / 34.0))
+        z = self._next_z()
+        poly = Polygon(pts, closed=True, facecolor=HEX["chip_accent"], edgecolor=HEX["black"], linewidth=0.45, zorder=z)
+        self.ax.add_patch(poly)
+
+    def divider_line(
+        self,
+        x1: float,
+        y1: float,
+        x2: float,
+        y2: float,
+        *,
+        color: str = "stage_edge",
+        width_pt: float = 0.75,
+        dash: str | None = None,
+    ) -> None:
+        conn = self.slide.shapes.add_connector(
+            MSO_CONNECTOR.STRAIGHT, Inches(x1), Inches(y1), Inches(x2), Inches(y2)
+        )
+        conn.line.color.rgb = _rgb(color)
+        conn.line.width = Pt(width_pt)
+        if dash:
+            conn.line.dash_style = _ppt_dash(dash)
+        z = self._next_z()
+        self.ax.plot([x1, x2], [y1, y2], color=HEX[color], linewidth=width_pt, linestyle=_mpl_dash(dash), zorder=z)
+
+    def circle_op(
+        self,
+        cx: float,
+        cy: float,
+        r: float,
+        symbol: str,
+        *,
+        fill: str = "white",
+        border: str = "black",
+        border_pt: float = 0.9,
+        text_col: str = "black",
+        font_pt: float = 9.0,
+    ) -> None:
+        """Crisp circular operator node (+ or x) drawn identically in PPTX and PDF."""
+        shape = self.slide.shapes.add_shape(
+            MSO_SHAPE.OVAL, Inches(cx - r), Inches(cy - r), Inches(2 * r), Inches(2 * r)
+        )
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = _rgb(fill)
+        shape.line.color.rgb = _rgb(border)
+        shape.line.width = Pt(border_pt)
+        shape.shadow.inherit = False
+        tf = shape.text_frame
+        tf.word_wrap = False
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = Inches(0)
+        p = tf.paragraphs[0]
+        p.alignment = PP_ALIGN.CENTER
+        run = p.add_run()
+        run.text = "x" if symbol == "mul" else symbol
+        run.font.name = FONT_PPT
+        run.font.size = Pt(font_pt)
+        run.font.bold = True
+        run.font.color.rgb = _rgb(text_col)
+
+        z = self._next_z()
+        circ = Circle((cx, cy), r, facecolor=HEX[fill], edgecolor=HEX[border], linewidth=border_pt, zorder=z)
+        self.ax.add_patch(circ)
+        mpl_sym = r"$\times$" if symbol == "mul" else symbol
+        self.ax.text(
+            cx, cy, mpl_sym,
+            fontsize=font_pt, fontweight="bold", color=HEX[text_col],
+            ha="center", va="center", zorder=z + 0.3,
+        )
+
+    def dot_node(self, cx: float, cy: float, r: float = 0.025, color: str = "black") -> None:
+        """Tiny solid wire-junction dot."""
+        shape = self.slide.shapes.add_shape(
+            MSO_SHAPE.OVAL, Inches(cx - r), Inches(cy - r), Inches(2 * r), Inches(2 * r)
+        )
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = _rgb(color)
+        shape.line.fill.background()
+        shape.shadow.inherit = False
+        z = self._next_z()
+        self.ax.add_patch(Circle((cx, cy), r, facecolor=HEX[color], edgecolor="none", zorder=z))
 
     def label(
         self,
@@ -260,28 +415,19 @@ class DualCanvas:
         self,
         pts: Sequence[tuple[float, float]],
         *,
-        color: str = "dark",
-        width_pt: float = 1.5,
+        color: str = "black",
+        width_pt: float = 1.35,
         dash: str | None = None,
         head: bool = True,
         start_gap: float = 0.012,
         end_gap: float = 0.016,
-        head_len: float = 0.095,
-        head_half_w: float = 0.048,
+        head_len: float = 0.085,
+        head_half_w: float = 0.042,
     ) -> None:
-        """
-        Pure-geometry orthogonal polyline + solid filled polygon arrowhead.
-        Fixes TWO classic defects:
-          1. matplotlib FancyArrowPatch applying dashed/dotted linestyle to the
-             arrowhead triangle outline (making dashed/dotted arrowheads ragged).
-          2. python-pptx flipV/flipH inversion on upward/leftward connectors
-             (normalizes segment order so every PPTX connector has flip=0 and
-             explicitly chooses a:headEnd vs a:tailEnd).
-        """
+        """Pure-geometry orthogonal polyline + solid polygon arrowhead (PPTX flip-safe)."""
         assert len(pts) >= 2
         pts_list = [tuple(p) for p in pts]
 
-        # Apply exact edge clearance at start and end so strokes never bite box borders
         if start_gap > 0.0:
             x0, y0 = pts_list[0]
             x1, y1 = pts_list[1]
@@ -298,7 +444,6 @@ class DualCanvas:
             if seg_len > end_gap + 0.02:
                 pts_list[-1] = (xe - dx / seg_len * end_gap, ye - dy / seg_len * end_gap)
 
-        # --- 1. Native PowerPoint connectors (normalized direction, zero flipV/flipH bugs) ---
         for i in range(len(pts_list) - 1):
             x1, y1 = pts_list[i]
             x2, y2 = pts_list[i + 1]
@@ -321,7 +466,6 @@ class DualCanvas:
                 a.set("len", "med")
                 ln.append(a)
 
-        # --- 2. Matplotlib continuous polyline shaft + solid crisp triangle Polygon head ---
         z = self._next_z()
         shaft_pts = list(pts_list)
         if head:
@@ -330,9 +474,7 @@ class DualCanvas:
             dx, dy = qx - px, qy - py
             seg_len = math.hypot(dx, dy)
             ux, uy = dx / max(seg_len, 1e-6), dy / max(seg_len, 1e-6)
-            # Perpendicular unit vector
             nx, ny = -uy, ux
-            # Stop shaft slightly inside triangle base (by 0.015 in) for seamless join with zero gap
             base_x = qx - ux * head_len
             base_y = qy - uy * head_len
             shaft_end_x = qx - ux * (head_len * 0.85)
@@ -342,7 +484,6 @@ class DualCanvas:
             else:
                 shaft_pts = shaft_pts[:-1]
 
-            # Solid filled crisp triangle (NEVER affected by dashed/dotted linestyle!)
             tri = Polygon(
                 [
                     (qx, qy),
@@ -371,20 +512,19 @@ class DualCanvas:
             )
 
     def generalized_output_strip(self, x: float, y: float, w: float, h: float) -> None:
-        """CorrKD / SpanEmo style generalized binary multi-label vector y_hat in {0,1}^K."""
         cells = [("1", True), ("0", False), ("1", True), ("...", False), ("0", False)]
         n = len(cells)
         gap = 0.04
         cw = (w - gap * (n - 1)) / n
         for i, (txt, active) in enumerate(cells):
             cx = x + i * (cw + gap)
-            fill = "pill_green" if active else "bg_gray"
-            border = "green" if active else "border"
-            tcol = "green_dark" if active else "muted"
             self.round_box(
                 cx, y, cw, h,
-                fill=fill, border=border, border_pt=0.95 if active else 0.7, radius_in=0.04,
-                lines_ppt=[(txt, 7.6, active, tcol)],
+                fill="active_fill" if active else "inactive_fill",
+                border="active_edge" if active else "stage_edge",
+                border_pt=0.85 if active else 0.7,
+                radius_in=0.02,
+                lines_ppt=[(txt, 7.6, active, "black" if active else "subtext")],
             )
 
     def save(self, pptx_path: Path, pdf_path: Path, png_path: Path) -> None:
@@ -402,302 +542,338 @@ def build_fig1() -> None:
     c = DualCanvas(W_IN, H_IN)
 
     # =========================================================================
-    # PANEL (a) TOP-LEFT: Offline Teacher Calibration (Train Split Only)
+    # PANEL (a) TOP-LEFT: Offline Calibrated Heterogeneous Teachers (D_train)
     # =========================================================================
-    c.round_box(0.18, 0.14, 9.16, 1.90, fill="bg_blue", border="blue", border_pt=1.35, radius_in=0.12)
+    c.round_box(0.18, 0.14, 9.16, 1.92, fill="stage_bg", border="stage_edge", border_pt=0.8, radius_in=0.04)
     c.label(
-        0.32, 0.18, 6.70, 0.28,
-        [("(a) Stage 1: Offline Calibrated Heterogeneous Teachers (Train Split Only)", 9.7, True, "navy")],
-    )
-    c.round_box(
-        7.34, 0.20, 1.84, 0.24,
-        fill="bg_vermil", border="vermil", border_pt=0.95, dash="dash", radius_in=0.08,
-        lines_ppt=[("Zero Val / Test Leakage", 7.6, True, "vermil")],
+        0.32, 0.20, 8.85, 0.24,
+        [("(a) Stage 1: Offline Calibrated Heterogeneous Teachers (D_train only, zero val/test leakage)", 9.2, True, "black")],
+        [(r"(a) Stage 1: Offline Calibrated Heterogeneous Teachers ($\mathcal{D}_{\mathrm{train}}$ only, zero val/test leakage)", 9.2, True, "black")],
     )
 
-    # 1.1 Stratified K-Fold D_train (layered stack)
-    for off in (0.09, 0.045, 0.0):
-        front = off == 0.0
-        c.round_box(
-            0.34 + off, 0.72 - off, 1.24, 1.12,
-            fill="white", border="blue", border_pt=1.1, radius_in=0.08,
-            lines_ppt=[("Labeled D_train", 8.2, True, "navy"), ("Stratified K-Fold", 7.4, False, "muted"), ("10% inner val", 7.3, True, "blue")] if front else None,
-            lines_mpl=[(r"Labeled $\mathcal{D}_{\mathrm{train}}$", 8.2, True, "navy"), ("Stratified $K$-Fold", 7.4, False, "muted"), ("10% inner val", 7.3, True, "blue")] if front else None,
-        )
-
-    # Clean orthogonal fork (zero gap at T-junction, exact clearance at box edges!)
-    c.polyline_arrow([(1.67, 1.28), (1.92, 1.28)], color="navy", width_pt=1.45, dash="dash", head=False, end_gap=0.0)
-    c.polyline_arrow([(1.92, 1.28), (1.92, 0.84), (2.24, 0.84)], color="blue", width_pt=1.45, dash="dash", start_gap=0.0)
-    c.polyline_arrow([(1.92, 1.28), (1.92, 1.60), (2.24, 1.60)], color="purple", width_pt=1.45, dash="dash", start_gap=0.0)
-
-    # 1.2 Heterogeneous Teachers (2 parallel rows)
-    c.round_box(
-        2.24, 0.54, 2.02, 0.60,
-        fill="blue", border="navy", border_pt=1.1, radius_in=0.08,
-        lines_ppt=[("Large Encoder Teacher", 8.4, True, "white"), ("CafeBERT 560M | RoBERTa-L", 7.1, False, "white")],
-    )
-    c.round_box(
-        2.24, 1.30, 2.02, 0.60,
-        fill="purple", border="purple_dark", border_pt=1.1, radius_in=0.08,
-        lines_ppt=[("Causal LLM Teacher (LoRA)", 8.4, True, "white"), ("Qwen2.5-7B-Instruct (r=16)", 7.1, False, "white")],
+    # 1.1 Stratified K-Fold D_train stack
+    c.layer_stack(
+        0.34, 0.76, 1.20, 1.04,
+        fill="white", edge="black", n_layers=3, dx=0.05, dy=-0.045, border_pt=0.9,
+        lines_ppt=[("Labeled D_train", 8.0, True, "black"), ("Stratified K-Fold", 7.1, False, "subtext"), ("10% inner val", 7.0, False, "subtext")],
+        lines_mpl=[(r"Labeled $\mathcal{D}_{\mathrm{train}}$", 8.0, True, "black"), ("Stratified $K$-Fold", 7.1, False, "subtext"), ("10% inner val", 7.0, False, "subtext")],
     )
 
-    # Teachers -> Per-Fold Calibration T^(f) (exact edge-to-edge 4.26 -> 4.64)
-    c.polyline_arrow([(4.26, 0.84), (4.64, 0.84)], color="blue", width_pt=1.45, dash="dash")
-    c.polyline_arrow([(4.26, 1.60), (4.64, 1.60)], color="purple", width_pt=1.45, dash="dash")
+    # Dashed orange fork from D_train -> Teachers
+    c.polyline_arrow([(1.64, 1.24), (1.92, 1.24)], color="grad_orange", width_pt=1.35, dash="dash", head=False, end_gap=0.0)
+    c.polyline_arrow([(1.92, 1.24), (1.92, 0.86), (2.22, 0.86)], color="grad_orange", width_pt=1.35, dash="dash", start_gap=0.0)
+    c.polyline_arrow([(1.92, 1.24), (1.92, 1.62), (2.22, 1.62)], color="grad_orange", width_pt=1.35, dash="dash", start_gap=0.0)
+
+    # 1.2 Heterogeneous Teachers (3D stacked encoder slabs)
+    c.layer_stack(
+        2.22, 0.60, 1.88, 0.52,
+        fill="frozen_fill", edge="frozen_edge", n_layers=3, dx=0.05, dy=-0.04, border_pt=0.9,
+        lines_ppt=[("Large Encoder Teacher", 7.8, True, "black"), ("CafeBERT 560M | RoBERTa-L", 6.9, False, "subtext")],
+    )
+    c.layer_stack(
+        2.22, 1.36, 1.88, 0.52,
+        fill="frozen_fill", edge="frozen_edge",
+        front_fill="train_fill", front_edge="train_edge",
+        n_layers=3, dx=0.05, dy=-0.04, border_pt=0.9,
+        lines_ppt=[("Causal LLM + LoRA", 7.8, True, "black"), ("Qwen2.5-7B-Instruct (r=16)", 6.9, False, "subtext")],
+    )
+
+    # Teachers -> Per-Fold Calibration T^(f)
+    c.polyline_arrow([(4.22, 0.86), (4.60, 0.86)], color="grad_orange", width_pt=1.35, dash="dash")
+    c.polyline_arrow([(4.22, 1.62), (4.60, 1.62)], color="grad_orange", width_pt=1.35, dash="dash")
 
     c.round_box(
-        4.64, 0.56, 1.54, 0.56,
-        fill="white", border="blue", border_pt=1.15, radius_in=0.08,
-        lines_ppt=[("Per-Fold Calib. T^(f)", 7.9, True, "navy"), ("q_enc,cal (OOF)", 7.7, True, "blue")],
-        lines_mpl=[(r"Per-Fold Calib. $T^{(f)}$", 7.9, True, "navy"), (r"$\mathbf{q}_{\mathrm{enc}}^{\mathrm{cal}}$ (OOF)", 8.0, True, "blue")],
+        4.60, 0.59, 1.44, 0.54,
+        fill="white", border="black", border_pt=0.9, radius_in=0.03,
+        lines_ppt=[("Per-Fold Calib. T^(f)", 7.5, True, "black"), ("q_enc^cal (OOF)", 7.3, False, "subtext")],
+        lines_mpl=[(r"Per-Fold Calib. $T^{(f)}$", 7.5, True, "black"), (r"$\mathbf{q}_{\mathrm{enc}}^{\mathrm{cal}}$ (OOF)", 7.6, False, "subtext")],
     )
     c.round_box(
-        4.64, 1.32, 1.54, 0.56,
-        fill="white", border="purple", border_pt=1.15, radius_in=0.08,
-        lines_ppt=[("Per-Fold Calib. T^(f)", 7.9, True, "navy"), ("q_llm,cal (OOF)", 7.7, True, "purple")],
-        lines_mpl=[(r"Per-Fold Calib. $T^{(f)}$", 7.9, True, "navy"), (r"$\mathbf{q}_{\mathrm{llm}}^{\mathrm{cal}}$ (OOF)", 8.0, True, "purple")],
+        4.60, 1.35, 1.44, 0.54,
+        fill="white", border="black", border_pt=0.9, radius_in=0.03,
+        lines_ppt=[("Per-Fold Calib. T^(f)", 7.5, True, "black"), ("q_llm^cal (OOF)", 7.3, False, "subtext")],
+        lines_mpl=[(r"Per-Fold Calib. $T^{(f)}$", 7.5, True, "black"), (r"$\mathbf{q}_{\mathrm{llm}}^{\mathrm{cal}}$ (OOF)", 7.6, False, "subtext")],
     )
 
-    # Per-Fold Calibration -> Heterogeneous Aggregation (exact edge-to-edge 6.18 -> 6.58)
-    c.polyline_arrow([(6.18, 0.84), (6.58, 0.84)], color="blue", width_pt=1.45, dash="dash")
-    c.polyline_arrow([(6.18, 1.60), (6.58, 1.60)], color="purple", width_pt=1.45, dash="dash")
+    # Per-Fold Calibration -> Heterogeneous Aggregation
+    c.polyline_arrow([(6.04, 0.86), (6.38, 0.86)], color="grad_orange", width_pt=1.35, dash="dash")
+    c.polyline_arrow([(6.04, 1.62), (6.38, 1.62)], color="grad_orange", width_pt=1.35, dash="dash")
 
-    # 1.3 Heterogeneous Aggregation (CaliEmo vs CaliEmo-PA)
-    c.round_box(6.58, 0.52, 2.58, 1.40, fill="bg_amber", border="vermil", border_pt=1.25, radius_in=0.09)
-    c.label(6.62, 0.55, 2.50, 0.22, [("Heterogeneous Aggregation", 8.2, True, "vermil")], align="center")
-    c.round_box(
-        6.70, 0.80, 2.34, 0.48,
-        fill="white", border="blue", border_pt=1.0, radius_in=0.07,
-        lines_ppt=[("CaliEmo (0.5 / 0.5)", 7.9, True, "navy"), ("Peak Ranking & Rare-Class F1", 6.9, False, "muted")],
+    # 1.3 Flat Heterogeneous Aggregation + schematic soft-target mini-bar plot
+    c.round_box(6.38, 0.52, 2.78, 1.44, fill="white", border="black", border_pt=0.9, radius_in=0.03)
+    c.label(6.44, 0.56, 2.66, 0.22, [("Heterogeneous Aggregation", 7.8, True, "black")], align="center")
+    c.divider_line(6.48, 0.80, 9.06, 0.80, color="stage_edge", width_pt=0.75)
+
+    c.label(
+        6.48, 0.88, 1.64, 0.44,
+        [("CaliEmo (0.5 / 0.5)", 7.5, True, "black"), ("Ranking & rare-class F1", 6.6, False, "subtext")],
+        align="left",
     )
-    c.round_box(
-        6.70, 1.36, 2.34, 0.48,
-        fill="white", border="vermil", border_pt=1.0, radius_in=0.07,
-        lines_ppt=[("CaliEmo-PA (OOF Platt + w*)", 7.8, True, "vermil"), ("Prior-Aligned Convex Simplex", 6.9, False, "muted")],
-        lines_mpl=[(r"CaliEmo-PA (OOF Platt + $w^*$)", 7.8, True, "vermil"), ("Prior-Aligned Convex Simplex", 6.9, False, "muted")],
+    c.divider_line(6.48, 1.36, 8.06, 1.36, color="stage_edge", width_pt=0.6, dash="dot")
+    c.label(
+        6.48, 1.40, 1.64, 0.46,
+        [("CaliEmo-PA (Platt + w*)", 7.4, True, "black"), ("Prior-aligned convex NLL", 6.6, False, "subtext")],
+        lines_mpl=[(r"CaliEmo-PA (Platt+$w^*$)", 7.4, True, "black"), ("Prior-aligned convex NLL", 6.6, False, "subtext")],
+        align="left",
+    )
+
+    c.divider_line(8.16, 0.86, 8.16, 1.88, color="stage_edge", width_pt=0.65)
+    c.mini_soft_bars(8.26, 0.96, 0.78, 0.58)
+    c.label(
+        8.22, 1.58, 0.86, 0.30,
+        [("q_cal (schematic)", 6.4, False, "subtext")],
+        [(r"$\mathbf{q}_{\mathrm{cal}}$ (schematic)", 6.4, False, "subtext")],
+        align="center",
     )
 
     # =========================================================================
     # PANEL (b) BOTTOM-LEFT: Compact Deployable Student + PRAGMO-2d (Online)
     # =========================================================================
-    c.round_box(0.18, 2.22, 9.16, 2.16, fill="bg_green", border="green", border_pt=1.35, radius_in=0.12)
+    c.round_box(0.18, 2.20, 9.16, 2.20, fill="stage_bg", border="stage_edge", border_pt=0.8, radius_in=0.04)
     c.label(
-        0.32, 2.26, 8.80, 0.28,
-        [("(b) Stage 2: Compact Deployable Student with Presence-Masked Emoji Fusion — PRAGMO-2d (Online)", 9.7, True, "navy")],
+        0.32, 2.26, 8.85, 0.24,
+        [("(b) Stage 2: Compact Deployable Student with Presence-Masked Emoji Fusion (PRAGMO-2d, Online)", 9.2, True, "black")],
     )
 
-    # 2.1 Generalized Social Input (applies to all 4 VI + EN benchmarks)
+    # 2.1 Social Input with real test-split excerpt + pure-vector symbol chips (GoEmotions #815)
+    c.round_box(0.34, 2.74, 1.34, 1.36, fill="white", border="black", border_pt=0.9, radius_in=0.03)
+    c.label(0.38, 2.82, 1.26, 0.22, [("Social Input", 8.0, True, "black")], align="center")
+    c.divider_line(0.46, 3.07, 1.56, 3.07, color="stage_edge", width_pt=0.65)
+    c.label(
+        0.38, 3.12, 1.26, 0.36,
+        [("\"Absolute queens!\"", 6.9, False, "subtext"), ("(GoEmo #815)", 6.1, False, "subtext")],
+        align="center",
+    )
+    c.vector_symbol_chip(0.68, 3.60, size=0.14)
     c.round_box(
-        0.34, 2.74, 1.32, 1.32,
-        fill="white", border="navy", border_pt=1.25, radius_in=0.09,
-        lines_ppt=[("Social Input", 8.4, True, "navy"), ("Text + Symbols", 7.5, False, "muted"), ("(x_i, m_i)", 8.0, True, "dark"), ("m_i in {0, 1}", 7.8, True, "green_dark")],
-        lines_mpl=[("Social Input", 8.4, True, "navy"), ("Text + Symbols", 7.5, False, "muted"), (r"$(x_i,\; m_i)$", 8.2, True, "dark"), (r"$m_i \in \{0,1\}$", 8.0, True, "green_dark")],
+        0.85, 3.51, 0.56, 0.18,
+        fill="inactive_fill", border="black", border_pt=0.6, radius_in=0.02,
+        lines_ppt=[("[flag]x3", 6.2, False, "black")],
     )
-
-    # Draw borderless PRAGMO-2d background tint FIRST so all fork arrows & arrowheads sit cleanly ON TOP (both MPL & PPTX!)
-    c.round_box(2.14, 3.46, 4.14, 0.84, fill="bg_amber", border=None, border_pt=0.0, radius_in=0.09)
     c.label(
-        2.22, 4.08, 3.98, 0.20,
-        [("PRAGMO-2d Branch: Frozen CLIP-ViT-B/32 Cache (+3.15M, 100% Zero-OOV)", 6.8, True, "vermil")],
+        0.38, 3.78, 1.26, 0.26,
+        [("mask m_i in {0, 1}", 7.0, False, "black")],
+        [(r"mask $m_i \in \{0,1\}$", 7.1, False, "black")],
         align="center",
     )
 
-    # Clean orthogonal fork from Social Input -> Text Branch (y=2.88) & PRAGMO-2d Branch (y=3.80)
-    c.polyline_arrow([(1.66, 3.40), (1.92, 3.40)], color="navy", width_pt=1.55, head=False, end_gap=0.0)
-    c.polyline_arrow([(1.92, 3.40), (1.92, 2.88), (2.24, 2.88)], color="green", width_pt=1.55, start_gap=0.0)
-    c.polyline_arrow([(1.92, 3.40), (1.92, 3.80), (2.24, 3.80)], color="amber", width_pt=1.55, start_gap=0.0)
-
-    # 2.2A Compact Text Encoder -> Mean Pool h_t (y center = 2.88)
-    c.round_box(
-        2.24, 2.58, 2.02, 0.60,
-        fill="green", border="green_dark", border_pt=1.15, radius_in=0.08,
-        lines_ppt=[("Compact Text Encoder", 8.4, True, "white"), ("ViSoBERT 97.6M | RoBERTa-B", 7.1, False, "white")],
-    )
-    c.polyline_arrow([(4.26, 2.88), (4.64, 2.88)], color="green", width_pt=1.55)
-
-    c.round_box(
-        4.64, 2.60, 1.54, 0.56,
-        fill="white", border="green", border_pt=1.15, radius_in=0.08,
-        lines_ppt=[("Mean Pool", 8.1, True, "navy"), ("h_t in R^768", 7.9, True, "green")],
-        lines_mpl=[("Mean Pool", 8.1, True, "navy"), (r"$\mathbf{h}_t \in \mathbb{R}^{768}$", 8.2, True, "green")],
+    # Subtle borderless tint behind PRAGMO-2d branch
+    c.round_box(2.12, 3.50, 4.04, 0.80, fill="frozen_tint", border=None, border_pt=0.0, radius_in=0.03)
+    c.label(
+        2.18, 4.10, 3.92, 0.18,
+        [("PRAGMO-2d branch: frozen CLIP cache (+3.15M, 100% zero-OOV)", 6.4, False, "subtext")],
+        align="center",
     )
 
-    # 2.2B PRAGMO-2d Branch boxes (drawn cleanly over the background tint)
+    # Pure-black solid inference fork aligned cleanly to y=3.08 (text spine) and y=3.81 (PRAGMO)
+    c.polyline_arrow([(1.68, 3.44), (1.92, 3.44)], color="black", width_pt=1.35, head=False, end_gap=0.0)
+    c.polyline_arrow([(1.92, 3.44), (1.92, 3.08), (2.22, 3.08)], color="black", width_pt=1.35, start_gap=0.0)
+    c.polyline_arrow([(1.92, 3.44), (1.92, 3.81), (2.22, 3.81)], color="black", width_pt=1.35, start_gap=0.0)
 
-    c.round_box(
-        2.24, 3.54, 1.04, 0.52,
-        fill="white", border="amber", border_pt=1.0, radius_in=0.07,
-        lines_ppt=[("Symbol Parser", 7.6, True, "navy"), ("Unicode+ASCII", 6.7, False, "muted")],
+    # 2.2A Compact Text Encoder (warm-amber trainable 3D slab) -> Mean Pool (aligned y=3.08)
+    c.layer_stack(
+        2.22, 2.82, 1.88, 0.52,
+        fill="train_fill", edge="train_edge", n_layers=3, dx=0.05, dy=-0.04, border_pt=0.9,
+        lines_ppt=[("Compact Text Encoder", 7.8, True, "black"), ("ViSoBERT 97.6M | RoBERTa-B", 6.8, False, "subtext")],
     )
-    c.polyline_arrow([(3.28, 3.80), (3.62, 3.80)], color="amber", width_pt=1.4)
+    c.polyline_arrow([(4.22, 3.08), (4.60, 3.08)], color="black", width_pt=1.35)
 
     c.round_box(
-        3.62, 3.54, 1.12, 0.52,
-        fill="white", border="amber", border_pt=1.0, radius_in=0.07,
-        lines_ppt=[("Twemoji+Gloss", 7.5, True, "navy"), ("CLIP (1024d)", 6.8, False, "muted")],
-    )
-    c.polyline_arrow([(4.74, 3.80), (5.08, 3.80)], color="amber", width_pt=1.4)
-
-    c.round_box(
-        5.08, 3.54, 1.10, 0.52,
-        fill="white", border="amber", border_pt=1.0, radius_in=0.07,
-        lines_ppt=[("Context Attn.", 7.5, True, "navy"), ("h_e in R^768", 7.4, True, "vermil")],
-        lines_mpl=[("Context Attn.", 7.5, True, "navy"), (r"$\mathbf{h}_e \in \mathbb{R}^{768}$", 7.7, True, "vermil")],
+        4.60, 2.82, 1.44, 0.52,
+        fill="white", border="black", border_pt=0.9, radius_in=0.03,
+        lines_ppt=[("Mean Pool", 7.8, True, "black"), ("h_t in R^768", 7.4, False, "subtext")],
+        lines_mpl=[("Mean Pool", 7.8, True, "black"), (r"$\mathbf{h}_t \in \mathbb{R}^{768}$", 7.6, False, "subtext")],
     )
 
-    # Clean vertical dotted query arrow (Mean Pool -> Context Attn., crisp solid polygon head!)
-    c.polyline_arrow([(5.63, 3.16), (5.63, 3.54)], color="green", width_pt=1.35, dash="dot")
-    c.label(5.70, 3.22, 0.52, 0.20, [("query", 7.3, True, "green")])
-
-    # Clean arrows entering exterior left edge of Presence-Masked Gate (x=6.58)
-    c.polyline_arrow([(6.18, 2.88), (6.58, 2.88)], color="green", width_pt=1.55)
-    c.polyline_arrow([(6.18, 3.80), (6.58, 3.80)], color="amber", width_pt=1.55)
-
-    # 2.3 Self-Contained Presence-Masked Residual Gate
-    c.round_box(6.58, 2.56, 2.58, 1.66, fill="white", border="green", border_pt=1.4, radius_in=0.09)
-    c.label(6.62, 2.60, 2.50, 0.22, [("Presence-Masked Residual Gate", 8.2, True, "navy")], align="center")
+    # 2.2B PRAGMO-2d Branch: Symbol Parser -> Frozen CLIP Cache -> Context Attn. (aligned y=3.81)
     c.round_box(
-        6.70, 2.86, 2.34, 0.72,
-        fill="pill_blue", border="blue", border_pt=0.95, radius_in=0.07,
-        lines_ppt=[
-            ("h'_i = h_t,i + m_i (g_i * dh_i)", 7.7, True, "navy"),
-            ("g_i = sigma(W_g[h_t; h_e]),  dh_i = GELU(.)", 6.7, False, "muted"),
-        ],
-        lines_mpl=[
-            (r"$\mathbf{h}'_i = \mathbf{h}_{t,i} + m_i(\mathbf{g}_i \odot \Delta\mathbf{h}_i)$", 7.8, True, "navy"),
-            (r"$\mathbf{g}_i=\sigma(W_g[\mathbf{h}_t;\mathbf{h}_e]),\;\Delta\mathbf{h}_i=\mathrm{GELU}(\cdot)$", 6.7, False, "muted"),
-        ],
+        2.22, 3.58, 1.04, 0.46,
+        fill="white", border="black", border_pt=0.85, radius_in=0.03,
+        lines_ppt=[("Symbol Parser", 7.1, True, "black"), ("Unicode + ASCII", 6.2, False, "subtext")],
     )
+    c.polyline_arrow([(3.26, 3.81), (3.54, 3.81)], color="black", width_pt=1.25)
+
+    c.layer_stack(
+        3.54, 3.58, 1.12, 0.46,
+        fill="frozen_fill", edge="frozen_edge", n_layers=3, dx=0.045, dy=-0.032, border_pt=0.85,
+        lines_ppt=[("Frozen CLIP", 7.1, True, "black"), ("Twemoji+Gloss", 6.1, False, "subtext")],
+    )
+    c.polyline_arrow([(4.76, 3.81), (5.04, 3.81)], color="black", width_pt=1.25)
+
     c.round_box(
-        6.70, 3.66, 2.34, 0.46,
-        fill="pill_green", border="green", border_pt=0.95, dash="dash", radius_in=0.07,
-        lines_ppt=[("m_i = 0 => h'_i = h_t,i  (Zero-Perturbation)", 7.3, True, "green_dark")],
-        lines_mpl=[(r"$m_i = 0 \Rightarrow \mathbf{h}'_i \equiv \mathbf{h}_{t,i}$  (Zero-Perturbation)", 7.4, True, "green_dark")],
+        5.04, 3.58, 1.00, 0.46,
+        fill="train_fill", border="black", border_pt=0.85, radius_in=0.03,
+        lines_ppt=[("Context Attn.", 7.0, True, "black"), ("h_e in R^768", 6.7, False, "subtext")],
+        lines_mpl=[("Context Attn.", 7.0, True, "black"), (r"$\mathbf{h}_e \in \mathbb{R}^{768}$", 7.0, False, "subtext")],
+    )
+
+    # Dotted pure-black cross-attention query arrow
+    c.polyline_arrow([(5.54, 3.34), (5.54, 3.58)], color="black", width_pt=1.15, dash="dot", head_len=0.07, head_half_w=0.035)
+    c.label(5.60, 3.36, 0.48, 0.16, [("query", 6.7, False, "black")])
+
+    # Pure-black solid arrows entering Presence-Masked Residual Gate cleanly at y=3.08 and y=3.81
+    c.polyline_arrow([(6.04, 3.08), (6.38, 3.08)], color="black", width_pt=1.35)
+    c.polyline_arrow([(6.04, 3.81), (6.38, 3.81)], color="black", width_pt=1.35)
+
+    # 2.3 Concept-First Presence-Masked Residual Gate visual circuit (no equation wall!)
+    c.round_box(6.38, 2.54, 2.78, 1.72, fill="train_tint", border="black", border_pt=0.95, radius_in=0.03)
+    c.label(6.44, 2.59, 2.66, 0.21, [("Presence-Masked Residual Gate", 7.8, True, "black")], align="center")
+    c.divider_line(6.50, 2.83, 9.04, 2.83, color="train_edge", width_pt=0.7)
+
+    # Upper identity skip wire: h_t -> (+) -> h'
+    c.polyline_arrow([(6.38, 3.08), (8.60, 3.08)], color="black", width_pt=1.3, start_gap=0.0, end_gap=0.01, head_len=0.075, head_half_w=0.038)
+    c.label(7.00, 2.89, 0.88, 0.17, [("skip h_t", 6.8, False, "subtext")], [(r"skip $\mathbf{h}_t$", 6.9, False, "subtext")], align="center")
+    c.polyline_arrow([(8.84, 3.08), (9.16, 3.08)], color="black", width_pt=1.3, head=False, start_gap=0.0, end_gap=0.0)
+
+    # Tap down from skip wire h_t -> Gate + MLP
+    c.dot_node(6.64, 3.08, r=0.026, color="black")
+    c.polyline_arrow([(6.64, 3.08), (6.64, 3.63), (6.92, 3.63)], color="black", width_pt=1.15, start_gap=0.0, end_gap=0.012, head_len=0.068, head_half_w=0.034)
+    # Lower input wire h_e -> Gate + MLP
+    c.polyline_arrow([(6.38, 3.81), (6.92, 3.81)], color="black", width_pt=1.15, start_gap=0.0, end_gap=0.012, head_len=0.068, head_half_w=0.034)
+
+    # Compact Gate + MLP block
+    c.round_box(
+        6.92, 3.50, 0.88, 0.42,
+        fill="white", border="black", border_pt=0.85, radius_in=0.03,
+        lines_ppt=[("Gate + MLP", 6.8, True, "black"), ("g_i, dh_i", 6.4, False, "subtext")],
+        lines_mpl=[("Gate + MLP", 6.8, True, "black"), (r"$\mathbf{g}_i,\;\Delta\mathbf{h}_i$", 6.6, False, "subtext")],
+    )
+
+    # Gate + MLP -> (x) mask switch -> (+) sum node
+    c.polyline_arrow([(7.80, 3.71), (8.10, 3.71)], color="black", width_pt=1.15, start_gap=0.01, end_gap=0.01, head_len=0.068, head_half_w=0.034)
+    c.circle_op(8.22, 3.71, 0.115, "mul", fill="white", border="black", border_pt=0.9, font_pt=8.8)
+
+    # Binary presence mask m_i feeding top of (x) switch
+    c.label(8.02, 3.20, 0.40, 0.17, [("m_i", 7.0, True, "black")], [(r"$m_i$", 7.3, True, "black")], align="center")
+    c.polyline_arrow([(8.22, 3.37), (8.22, 3.595)], color="black", width_pt=1.15, start_gap=0.0, end_gap=0.01, head_len=0.062, head_half_w=0.032)
+
+    # Output of (x) -> bottom of (+) node
+    c.polyline_arrow([(8.335, 3.71), (8.72, 3.71), (8.72, 3.195)], color="black", width_pt=1.15, start_gap=0.0, end_gap=0.01, head_len=0.070, head_half_w=0.035)
+    c.circle_op(8.72, 3.08, 0.115, "+", fill="white", border="black", border_pt=0.9, font_pt=9.6)
+
+    # Single crisp invariant takeaway below dashed divider
+    c.divider_line(6.50, 3.98, 9.04, 3.98, color="train_edge", width_pt=0.7, dash="dash")
+    c.label(
+        6.46, 4.02, 2.62, 0.21,
+        [("m_i = 0 => h'_i = h_t,i (zero perturbation)", 6.7, False, "black")],
+        [(r"$m_i = 0 \Rightarrow \mathbf{h}'_i \equiv \mathbf{h}_{t,i}$ (zero perturbation)", 6.8, False, "black")],
+        align="center",
     )
 
     # =========================================================================
     # PANEL (c) RIGHT: Distillation Objective & Online Prediction Head
     # =========================================================================
-    c.round_box(9.86, 0.14, 3.29, 4.24, fill="bg_gray", border="navy", border_pt=1.3, radius_in=0.12)
+    c.round_box(9.86, 0.14, 3.29, 4.26, fill="stage_bg", border="stage_edge", border_pt=0.8, radius_in=0.04)
+    c.label(9.94, 0.20, 3.13, 0.24, [("(c) Distillation & Prediction", 9.2, True, "black")], align="center")
+
+    # Stage 1 -> Dual-Target KD Loss (dashed orange)
+    c.polyline_arrow([(9.16, 1.24), (10.04, 1.24)], color="grad_orange", width_pt=1.45, dash="dash")
     c.label(
-        9.92, 0.18, 3.17, 0.28,
-        [("(c) Distillation & Prediction", 9.7, True, "navy")],
+        9.34, 0.96, 0.50, 0.22,
+        [("q_cal", 7.8, False, "grad_orange")],
+        [(r"$\mathbf{q}_{\mathrm{cal}}$", 8.2, False, "grad_orange")],
         align="center",
     )
 
-    # DIRECT PHYSICAL CONNECTION: Stage 1 (Hetero Aggregation) -> Dual-Target KD Loss!
-    c.polyline_arrow([(9.16, 1.22), (10.04, 1.22)], color="vermil", width_pt=1.75, dash="dash")
-    c.label(
-        9.36, 0.92, 0.48, 0.24,
-        [("q_cal", 8.0, True, "vermil")],
-        [(r"$\mathbf{q}_{\mathrm{cal}}$", 8.6, True, "vermil")],
-        align="center",
-    )
-
-    # Ground-truth pill y_i entering top of Dual-Target KD Loss
+    # Ground-truth label y_i
     c.round_box(
-        11.86, 0.46, 1.12, 0.28,
-        fill="white", border="vermil", border_pt=0.95, dash="dash", radius_in=0.06,
-        lines_ppt=[("Ground Truth y_i", 7.1, True, "dark")],
-        lines_mpl=[(r"Label $\mathbf{y}_i$", 7.4, True, "dark")],
+        11.86, 0.49, 1.12, 0.27,
+        fill="white", border="grad_orange", border_pt=0.85, dash="dash", radius_in=0.03,
+        lines_ppt=[("Label y_i", 7.1, False, "black")],
+        lines_mpl=[(r"Label $\mathbf{y}_i$", 7.3, False, "black")],
     )
-    c.polyline_arrow([(12.42, 0.74), (12.42, 0.96)], color="vermil", width_pt=1.4, dash="dash", head_len=0.08, head_half_w=0.042)
+    c.polyline_arrow([(12.42, 0.76), (12.42, 0.98)], color="grad_orange", width_pt=1.25, dash="dash", head_len=0.075, head_half_w=0.038)
 
-    # Top box in Panel (c): Dual-Target KD Loss (Train Only)
+    # Decluttered Dual-Target KD Loss (Train Only) -> delegates formula details to Eq. 11
     c.round_box(
-        10.04, 0.96, 2.94, 0.96,
-        fill="bg_vermil", border="vermil", border_pt=1.35, dash="dash", radius_in=0.09,
+        10.04, 0.98, 2.94, 0.94,
+        fill="white", border="grad_orange", border_pt=1.1, dash="dash", radius_in=0.03,
         lines_ppt=[
-            ("Dual-Target KD Loss (Train Only)", 8.3, True, "vermil"),
-            ("L_KD = (1-a)L_hard(z, y_i) + a T_d^2 L_soft", 7.4, True, "dark"),
-            ("(a = 0.55, T_d = 1.5; Student updated only)", 6.9, False, "muted"),
+            ("Dual-Target KD Loss (Train Only)", 7.8, True, "black"),
+            ("L_KD(z, y_i, q_cal)  (Eq. 5)", 7.2, False, "black"),
+            ("Hard + calibrated soft targets; teachers discarded", 6.3, False, "subtext"),
         ],
         lines_mpl=[
-            ("Dual-Target KD Loss (Train Only)", 8.3, True, "vermil"),
-            (r"$\mathcal{L}_{\mathrm{KD}}=(1-\alpha)\mathcal{L}_{\mathrm{hard}}(\mathbf{z},\mathbf{y}_i)+\alpha T_d^2\mathcal{L}_{\mathrm{soft}}(\mathbf{z},\mathbf{q}_{\mathrm{cal}})$", 6.9, True, "dark"),
-            (r"$\alpha=0.55,\; T_d=1.5$  |  Teachers discarded online", 6.8, False, "muted"),
+            ("Dual-Target KD Loss (Train Only)", 7.8, True, "black"),
+            (r"$\mathcal{L}_{\mathrm{KD}}(\mathbf{z},\;\mathbf{y}_i,\;\mathbf{q}_{\mathrm{cal}})$  (Eq. 5)", 7.4, False, "black"),
+            ("Hard + calibrated soft targets; teachers discarded", 6.3, False, "subtext"),
         ],
     )
 
-    # DIRECT PHYSICAL CONNECTION: Stage 2 (Presence-Masked Gate) -> Linear Head (z)!
-    c.polyline_arrow([(9.16, 2.98), (10.04, 2.98)], color="navy", width_pt=1.75)
+    # Stage 2 -> Linear Head (dead-straight pure-black solid arrow at y=3.08)
+    c.polyline_arrow([(9.16, 3.08), (10.04, 3.08)], color="black", width_pt=1.45, start_gap=0.0)
     c.label(
-        9.40, 2.68, 0.40, 0.22,
-        [("h'", 8.4, True, "navy")],
-        [(r"$\mathbf{h}'$", 9.0, True, "navy")],
+        9.40, 2.79, 0.40, 0.22,
+        [("h'", 8.2, False, "black")],
+        [(r"$\mathbf{h}'$", 8.6, False, "black")],
         align="center",
     )
 
-    # Bottom-left in Panel (c): Linear Head (Logits z)
+    # Linear Head (warm-amber trainable, aligned y=3.08)
     c.round_box(
-        10.04, 2.66, 1.18, 0.64,
-        fill="white", border="navy", border_pt=1.3, radius_in=0.08,
-        lines_ppt=[("Linear Head", 8.0, True, "navy"), ("Logits z", 7.6, True, "green_dark")],
-        lines_mpl=[("Linear Head", 8.0, True, "navy"), (r"Logits $\mathbf{z}$", 7.9, True, "green_dark")],
+        10.04, 2.76, 1.18, 0.64,
+        fill="train_fill", border="black", border_pt=0.95, radius_in=0.03,
+        lines_ppt=[("Linear Head", 7.7, True, "black"), ("Logits z", 7.3, False, "subtext")],
+        lines_mpl=[("Linear Head", 7.7, True, "black"), (r"Logits $\mathbf{z}$", 7.5, False, "subtext")],
     )
 
-    # Closed Train-Only Forward + Backprop Loop between Linear Head and Dual-Target KD Loss:
-    # Left arrow UP: student logits z -> KD Loss | Right arrow DOWN: gradient update -> Student
-    c.polyline_arrow([(10.42, 2.66), (10.42, 1.92)], color="vermil", width_pt=1.5, dash="dash")
+    # Closed vertical gradient update loop (Linear Head <-> Dual-Target KD Loss)
+    c.polyline_arrow([(10.42, 2.76), (10.42, 1.92)], color="grad_orange", width_pt=1.35, dash="dash")
     c.label(
-        10.02, 2.18, 0.36, 0.22,
-        [("z", 7.6, True, "vermil")],
-        [(r"$\mathbf{z}$", 8.0, True, "vermil")],
+        10.02, 2.24, 0.36, 0.20,
+        [("z", 7.4, False, "grad_orange")],
+        [(r"$\mathbf{z}$", 7.8, False, "grad_orange")],
         align="right",
     )
-    c.polyline_arrow([(10.84, 1.92), (10.84, 2.66)], color="vermil", width_pt=1.5, dash="dash")
+    c.polyline_arrow([(10.84, 1.92), (10.84, 2.76)], color="grad_orange", width_pt=1.35, dash="dash")
     c.label(
-        10.90, 2.10, 1.90, 0.36,
-        [("grad_theta_S", 7.3, True, "vermil"), ("(backprop to Student)", 6.8, False, "muted")],
-        [(r"$\nabla_{\theta_S}\mathcal{L}_{\mathrm{KD}}$", 7.8, True, "vermil"), ("(update Student)", 6.8, False, "muted")],
+        10.91, 2.16, 1.88, 0.36,
+        [("grad_theta_S L_KD", 7.1, False, "grad_orange"), ("(update Student)", 6.5, False, "subtext")],
+        [(r"$\nabla_{\theta_S}\mathcal{L}_{\mathrm{KD}}$", 7.6, False, "grad_orange"), ("(update Student)", 6.5, False, "subtext")],
         align="left",
     )
 
-    # Straight horizontal solid arrow RIGHT from Linear Head -> EB Thresholds
-    c.polyline_arrow([(11.22, 2.98), (11.60, 2.98)], color="navy", width_pt=1.65)
+    # Pure-black inference flow: Linear Head -> EB Thresholds -> Prediction y_hat
+    c.polyline_arrow([(11.22, 3.08), (11.58, 3.08)], color="black", width_pt=1.4)
 
-    # Bottom-right top: EB Thresholds
     c.round_box(
-        11.60, 2.66, 1.38, 0.64,
-        fill="pill_blue", border="navy", border_pt=1.2, radius_in=0.08,
-        lines_ppt=[("EB Thresholds", 7.8, True, "navy"), ("sigma(z) > tau_k", 7.2, True, "blue")],
-        lines_mpl=[("EB Thresholds", 7.8, True, "navy"), (r"$\sigma(\mathbf{z}) > \tau_k$", 7.6, True, "blue")],
+        11.58, 2.76, 1.40, 0.64,
+        fill="white", border="black", border_pt=0.95, radius_in=0.03,
+        lines_ppt=[("EB Thresholds", 7.6, True, "black"), ("sigma(z) > tau_k", 7.0, False, "subtext")],
+        lines_mpl=[("EB Thresholds", 7.6, True, "black"), (r"$\sigma(\mathbf{z}) > \tau_k$", 7.3, False, "subtext")],
     )
 
-    # Straight vertical solid arrow DOWN from EB Thresholds -> Generalized Output Vector y_hat
-    c.polyline_arrow([(12.29, 3.30), (12.29, 3.62)], color="navy", width_pt=1.65)
+    c.polyline_arrow([(12.28, 3.40), (12.28, 3.68)], color="black", width_pt=1.4)
 
-    # Generalized Multi-Label Output Vector (applies cleanly to K=7, 11, 28 across VI & EN)
-    c.round_box(10.04, 3.62, 2.94, 0.62, fill="white", border="navy", border_pt=1.3, radius_in=0.08)
+    c.round_box(10.04, 3.68, 2.94, 0.60, fill="white", border="black", border_pt=0.95, radius_in=0.03)
     c.label(
-        10.10, 3.66, 1.24, 0.54,
-        [("Prediction y_hat", 7.8, True, "navy"), ("y_hat in {0, 1}^K", 7.3, True, "green_dark")],
-        [(r"Prediction $\hat{\mathbf{y}}$", 8.0, True, "navy"), (r"$\hat{\mathbf{y}} \in \{0,1\}^K$", 7.7, True, "green_dark")],
+        10.12, 3.72, 1.22, 0.52,
+        [("Prediction y_hat", 7.6, True, "black"), ("y_hat in {0, 1}^K", 7.1, False, "subtext")],
+        [(r"Prediction $\hat{\mathbf{y}}$", 7.8, True, "black"), (r"$\hat{\mathbf{y}} \in \{0,1\}^K$", 7.4, False, "subtext")],
         align="left",
     )
-    c.generalized_output_strip(11.38, 3.76, 1.50, 0.34)
+    c.generalized_output_strip(11.38, 3.81, 1.48, 0.34)
 
     # =========================================================================
-    # COMPACT BOTTOM LEGEND (CorrKD / SUMMER Q1 Convention)
+    # COMPACT BOTTOM LEGEND
     # =========================================================================
-    leg_y = 4.52
-    c.round_box(0.18, leg_y, 12.97, 0.34, fill="bg_gray", border="border", border_pt=0.8, radius_in=0.07)
+    leg_y = 4.54
+    c.round_box(0.18, leg_y, 12.97, 0.34, fill="white", border="stage_edge", border_pt=0.75, radius_in=0.03)
 
-    c.polyline_arrow([(0.44, leg_y + 0.17), (0.98, leg_y + 0.17)], color="navy", width_pt=1.6, head=True, start_gap=0.0, end_gap=0.0)
-    c.label(1.04, leg_y + 0.05, 1.95, 0.24, [("Online Inference Flow", 7.9, True, "navy")])
+    c.polyline_arrow([(0.38, leg_y + 0.17), (0.90, leg_y + 0.17)], color="black", width_pt=1.4, head=True, start_gap=0.0, end_gap=0.0)
+    c.label(0.96, leg_y + 0.05, 1.42, 0.24, [("Inference Path", 7.6, False, "black")])
 
-    c.polyline_arrow([(3.14, leg_y + 0.17), (3.68, leg_y + 0.17)], color="vermil", width_pt=1.6, dash="dash", head=True, start_gap=0.0, end_gap=0.0)
-    c.label(3.74, leg_y + 0.05, 2.38, 0.24, [("Offline / Training KD Flow", 7.9, True, "vermil")])
+    c.polyline_arrow([(2.50, leg_y + 0.17), (3.02, leg_y + 0.17)], color="grad_orange", width_pt=1.4, dash="dash", head=True, start_gap=0.0, end_gap=0.0)
+    c.label(3.08, leg_y + 0.05, 2.08, 0.24, [("Offline / Gradient Update", 7.6, False, "black")])
 
-    c.polyline_arrow([(6.26, leg_y + 0.17), (6.80, leg_y + 0.17)], color="green", width_pt=1.45, dash="dot", head=True, start_gap=0.0, end_gap=0.0)
-    c.label(6.86, leg_y + 0.05, 1.72, 0.24, [("Cross-Attn. Query", 7.9, True, "green_dark")])
+    c.polyline_arrow([(5.30, leg_y + 0.17), (5.82, leg_y + 0.17)], color="black", width_pt=1.25, dash="dot", head=True, start_gap=0.0, end_gap=0.0)
+    c.label(5.88, leg_y + 0.05, 1.52, 0.24, [("Cross-Attn. Query", 7.6, False, "black")])
 
-    c.round_box(8.76, leg_y + 0.08, 0.26, 0.18, fill="green", border="green_dark", border_pt=0.9, radius_in=0.04)
-    c.label(9.08, leg_y + 0.05, 1.54, 0.24, [("Trainable Student", 7.9, False, "dark")])
+    c.layer_stack(7.56, leg_y + 0.10, 0.24, 0.14, fill="frozen_fill", edge="frozen_edge", n_layers=2, dx=0.03, dy=-0.025, border_pt=0.7)
+    c.label(7.88, leg_y + 0.05, 1.90, 0.24, [("Frozen / Offline Weights", 7.6, False, "black")])
 
-    c.round_box(10.76, leg_y + 0.08, 0.26, 0.18, fill="bg_amber", border="amber", border_pt=0.9, radius_in=0.04)
-    c.label(11.08, leg_y + 0.05, 1.88, 0.24, [("Frozen CLIP Cache", 7.9, False, "dark")])
+    c.layer_stack(9.94, leg_y + 0.10, 0.24, 0.14, fill="train_fill", edge="train_edge", n_layers=2, dx=0.03, dy=-0.025, border_pt=0.7)
+    c.label(10.26, leg_y + 0.05, 2.80, 0.24, [("Trainable (LoRA / Student / Gate)", 7.6, False, "black")])
 
     c.save(
         OUT_DIR / "fig1_caliemo_architecture.pptx",
