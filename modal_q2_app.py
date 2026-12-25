@@ -6,7 +6,7 @@ Design guarantees:
    uploaded or mounted.
 2. Pre-warms Hugging Face weights and the Zero-OOV CLIP+Twemoji visual-lexical symbol cache
    once in a single container before parallel fan-out (zero volume write races).
-3. Persists every completed seed immediately to Volume ``emovis-q2-runs`` with resume-safe
+3. Persists every completed seed immediately to Volume ``caliemo-runs`` with resume-safe
    idempotency so interrupted campaigns never lose finished seeds.
 
 Usage:
@@ -25,9 +25,9 @@ from typing import Any
 
 import modal
 
-APP_NAME = "emovis-q2-research"
-RUNS_VOLUME_NAME = "emovis-q2-runs"
-HF_CACHE_VOLUME_NAME = "emovis-q2-hf-cache"
+APP_NAME = "caliemo-research"
+RUNS_VOLUME_NAME = "caliemo-runs"
+HF_CACHE_VOLUME_NAME = "caliemo-hf-cache"
 
 ROOT = Path(__file__).resolve().parent
 

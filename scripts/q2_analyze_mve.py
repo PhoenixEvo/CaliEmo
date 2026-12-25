@@ -1,10 +1,8 @@
 """Aggregate 3-seed / 5-seed Kaggle MVE runs, evaluate Kill Gate M2, and run paired bootstrap.
 
-Usage (after downloading Kaggle outputs):
-    kaggle kernels output nhatphatnguyen/emovis-q2-hage-mve-vigo -p outputs/kaggle_results/hage_mve_vigo
-    kaggle kernels output nhatphatnguyen/emovis-q2-pragmo-mve-vigo -p outputs/kaggle_results/pragmo_mve_vigo
+Usage (after downloading remote outputs):
     python scripts/q2_analyze_mve.py \
-        --roots outputs/kaggle_results/hage_mve_vigo outputs/kaggle_results/pragmo_mve_vigo \
+        --roots outputs/runs/hage_mve_vigo outputs/runs/pragmo_mve_vigo \
         --dataset vigoemotions \
         --baseline-prefix vigo_baseline_wbce \
         --output-dir outputs/q2_mve_analysis
