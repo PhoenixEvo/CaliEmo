@@ -118,8 +118,8 @@ def build_fig2(ssot: dict[str, Any]) -> tuple[Path, Path]:
     labels = [
         "ViSoBERT\n[CLS] (WBCE)",
         "ViSoBERT\n[CLS] (ASL)",
-        "ViSoBERT+E2V\n[CLS] (ASL)",
-        "ViSoBERT+E2V\n[CLS] (ASL+CB)",
+        "ViSoBERT\n+E2V (ASL)",
+        "ViSoBERT\n+E2V (ASL+CB)",
         "CaliEmo\n(Mean-Pool)",
     ]
     raw_ece = [
